@@ -1,0 +1,191 @@
+{
+  "plan_version": "cp5-model-robustness-plan-v2",
+  "manifest_file": "reports/cp5-model-robustness-plan-v2-manifest.json",
+  "foundation": {
+    "foundation_version": "cp5-research-foundation-v1",
+    "foundation_hash": "a252c34fefae53bdab2244af979b3dc99dda8900f448b50df06da929383aa7d6",
+    "foundation_commit": "c49216bec4869f5474ef84f8303ef0279bb80ed3",
+    "pre_cutoff_corpus_hash": "24922f42d5da940e5bed3e227cbafa9f35b64f035a9dc49c13044c9aa13fa61f",
+    "universe_hash": "af271a5efef0f41ea157629553319635538871a884528f67e789d26c2640079b",
+    "development_max_date": "2026-07-09",
+    "foundation_root": "C:\\NSE2-CP5\\data\\processed\\cp5_research_foundation_v1"
+  },
+  "data_boundary": {
+    "allowed_data_root": "C:\\NSE2-CP5\\data\\processed\\cp5_research_foundation_v1",
+    "sealed_root_forbidden": "C:\\NSE2-CP5\\sealed",
+    "sealed_economic_content_allowed": false,
+    "post_cutoff_data_allowed": false,
+    "maximum_timestamp": "2026-07-09T15:15:00+05:30"
+  },
+  "research_scope": {
+    "horizons_minutes": [5, 15, 30, 60],
+    "formulations": ["raw_return", "excess_return"],
+    "primary_task": "5m raw_return",
+    "same_frozen_targets_as_v1": true
+  },
+  "targets": {
+    "base_timeframe": "5m",
+    "horizons_minutes": [5, 15, 30, 60],
+    "primary_formulations": ["raw_return", "excess_return"],
+    "economic_realized_target": "target_{horizon}m_raw_return",
+    "excess_definition": "stock forward return minus same-timestamp frozen-universe mean forward return",
+    "volatility_normalized_definition": "target divided by point-in-time realized_vol_120m floored at 0.0005; raw target remains the economic evaluation target",
+    "volatility_feature": "realized_vol_120m",
+    "volatility_floor": 0.0005,
+    "mfe_mae_use": "not used in V2 fitting or selection"
+  },
+  "validation": {
+    "protocol": "cp5-expanding-walk-forward-v1",
+    "fold_ids": [1, 2, 3, 4, 5, 6, 7],
+    "purge_rule": "remove train rows whose target information interval reaches validation start",
+    "embargo_rule": "60-minute maximum-horizon session-aware embargo",
+    "overlap_policy": "non-overlap per symbol and horizon; after a trade at T, next eligible decision is after T+horizon",
+    "threshold_tuning": "pre-declared threshold grid evaluated only on pre-cutoff OOF validation rows",
+    "selection_scope": "pre-cutoff OOF validation only; sealed holdout is never opened"
+  },
+  "candidates": {
+    "include_zero_baseline": true,
+    "base_configs": [
+      {
+        "config_id": "lgbm_compact_a",
+        "n_estimators": 120,
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "max_depth": 5,
+        "min_child_samples": 100,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0
+      },
+      {
+        "config_id": "lgbm_compact_b",
+        "n_estimators": 160,
+        "learning_rate": 0.03,
+        "num_leaves": 31,
+        "max_depth": 7,
+        "min_child_samples": 200,
+        "subsample": 0.9,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 5.0,
+        "reg_alpha": 0.0
+      }
+    ],
+    "bounded_candidates": [
+      {
+        "candidate_id": "lgbm_compact_a_control_raw",
+        "base_config_id": "lgbm_compact_a",
+        "allowed_formulations": ["raw_return"],
+        "target_transform": "none",
+        "training_weighting": "none",
+        "feature_mode": "all"
+      },
+      {
+        "candidate_id": "lgbm_compact_a_control_excess",
+        "base_config_id": "lgbm_compact_a",
+        "allowed_formulations": ["excess_return"],
+        "target_transform": "none",
+        "training_weighting": "none",
+        "feature_mode": "all"
+      },
+      {
+        "candidate_id": "lgbm_compact_b_neighbor_raw",
+        "base_config_id": "lgbm_compact_b",
+        "allowed_formulations": ["raw_return"],
+        "target_transform": "none",
+        "training_weighting": "none",
+        "feature_mode": "all"
+      },
+      {
+        "candidate_id": "lgbm_compact_a_equal_symbol_weight_raw",
+        "base_config_id": "lgbm_compact_a",
+        "allowed_formulations": ["raw_return"],
+        "target_transform": "none",
+        "training_weighting": "equal_symbol",
+        "feature_mode": "all"
+      },
+      {
+        "candidate_id": "lgbm_compact_a_volatility_normalized_raw",
+        "base_config_id": "lgbm_compact_a",
+        "allowed_formulations": ["raw_return"],
+        "target_transform": "volatility_normalized",
+        "volatility_floor": 0.0005,
+        "training_weighting": "none",
+        "feature_mode": "all"
+      },
+      {
+        "candidate_id": "lgbm_compact_a_cross_sectional_only_raw",
+        "base_config_id": "lgbm_compact_a",
+        "allowed_formulations": ["raw_return"],
+        "target_transform": "none",
+        "training_weighting": "none",
+        "feature_mode": "cross_sectional_only"
+      }
+    ],
+    "family": "lightgbm_cpu",
+    "search_type": "bounded_predeclared_robustness_only",
+    "same_lightgbm_family_as_v1": true,
+    "no_post_hoc_expansion": true
+  },
+  "abstention": {
+    "actions": ["LONG", "SHORT", "NO_TRADE"],
+    "score_threshold_bps": [0.0, 1.0, 2.0, 3.0, 5.0, 10.0],
+    "threshold_selection": "maximize primary 20 bps OOF net expectancy, then profit factor, then lower drawdown, then lower threshold",
+    "forced_trades": false,
+    "minimum_trade_count": "credibility criterion, never a quota"
+  },
+  "economic_evaluation": {
+    "semantics": "CP3 deterministic charge component plus explicit frozen slippage; components are additive and charged once per round trip",
+    "primary_model": "CP3_DETERMINISTIC_CHARGES_PLUS_FROZEN_SLIPPAGE",
+    "primary_round_trip_cost_bps": 20.0,
+    "deterministic_cp3_charge_component_round_trip_bps": 10.0,
+    "explicit_slippage_component_round_trip_bps": 10.0,
+    "sensitivity_round_trip_cost_bps": [10.0, 20.0, 30.0],
+    "cost_double_counting": false,
+    "costs_used_in_features_or_targets": false,
+    "economic_return_for_policy": "direction times raw forward return minus round-trip cost",
+    "notional_policy": "equal notional per trade; CP3 sizing and risk remain out of scope",
+    "execution_assumption": "decision at completed 5m timestamp; deterministic hold to horizon endpoint"
+  },
+  "provisional_champion_gate": {
+    "must_be_better_than_zero_baseline": true,
+    "primary_cost": "20 bps round trip",
+    "minimum_primary_trade_count": 100,
+    "minimum_positive_folds": 4,
+    "minimum_net_expectancy_bps": 0.0,
+    "minimum_profit_factor": 1.05,
+    "maximum_single_symbol_net_contribution": 0.50,
+    "maximum_single_year_net_contribution": 0.70,
+    "must_be_positive_at_10_bps": true,
+    "must_be_nonnegative_at_30_bps": true,
+    "sealed_holdout_used_for_gate": false,
+    "paper_auto_authorized": false
+  },
+  "selection_criteria_hash_expected": "1857ac048c413e7fa29253d9f9c1c9d7367ecf44413e55471169827ada9673cb",
+  "multiplicity_accounting": {
+    "planned_task_count": 32,
+    "zero_baseline_tasks": 8,
+    "bounded_model_tasks": 24,
+    "all_tasks_reported": true,
+    "selection_gate_applied_to_every_task": true,
+    "no_post_hoc_expansion": true
+  },
+  "resource_contract": {
+    "fit_cpu_threads": 4,
+    "random_seed": 20261010,
+    "python_runtime": "local Windows CP5 research environment",
+    "output_root": "C:\\NSE2-CP5\\data\\processed\\cp5_model_robustness_v2",
+    "repo_artifacts_only": ["code", "tests", "small structural reports", "hash manifests"],
+    "market_data_commit_allowed": false
+  },
+  "prohibitions": [
+    "do not read, copy, unseal, or evaluate sealed holdout economic content",
+    "do not access data after 2026-07-09",
+    "do not train on sealed content",
+    "do not invoke real order APIs",
+    "do not enable PAPER_AUTO",
+    "do not select a champion merely because it is least negative"
+  ]
+}

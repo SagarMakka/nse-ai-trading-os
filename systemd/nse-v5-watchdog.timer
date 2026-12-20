@@ -1,0 +1,11 @@
+[Unit]
+Description=NSE V5 watchdog timer
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Persistent=false
+Unit=nse-v5-watchdog.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,46 @@
+{
+  "schema_version": "nse-v2-engine-completion-v1",
+  "source_commit": "ad46c26640eac526862eae00b3d1cff4154e9fe3",
+  "release_tag": "nse-v2-engine-complete-no-edge-v1",
+  "research_closure_hash_source": "config/research_status.json",
+  "research_program_complete": true,
+  "research_program_result": "NO_PROVEN_EDGE",
+  "gates": {
+    "architecture_audit": "PASS",
+    "cas_support": "PASS",
+    "cp3_risk_authority": "PASS",
+    "paper_ledger": "PASS",
+    "reconciliation": "PASS",
+    "cli": "PASS",
+    "systemd": "PASS",
+    "health": "PASS",
+    "restart": "PASS",
+    "production_observe_smoke": "PASS_MARKET_CLOSED",
+    "windows_tests": "PASS",
+    "posix_tests": "PASS",
+    "compile": "PASS",
+    "diff_check": "PASS",
+    "secret_scan": "PASS_NO_LITERAL_SECRETS",
+    "large_file_scan": "PASS"
+  },
+  "runtime": {
+    "production_tree": "/root/nse-engine-v2-release",
+    "mode": "OBSERVE",
+    "cas_aware": true,
+    "paper_infra_ready": true,
+    "observe_mode_ready": true,
+    "replay_mode_ready": true,
+    "edge_proven": false,
+    "alpha_release_gate": "NO_VALID_ALPHA_RELEASE",
+    "auto_entry_hard_blocked": true,
+    "paper_auto_ready": false,
+    "real_order_path_disabled": true,
+    "cp3_risk_authority_intact": true
+  },
+  "sealed": {
+    "final_state": "SEALED_LOCKED",
+    "unseal_count": 0,
+    "economic_content_accessed": false
+  },
+  "backup_path": "/root/nse2-engine-backups/20261012T112348Z"
+}

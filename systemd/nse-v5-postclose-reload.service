@@ -1,0 +1,17 @@
+[Unit]
+Description=Reload NSE V5 master after post-close finalization
+After=nse-v5-canonical-finalizer.service
+ConditionPathExists=/root/nse-v5-release
+StartLimitIntervalSec=1800
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+Environment=NSE_V5_ROOT=/var/lib/nse-v5
+Environment=NSE_V5_RELEASE_ID=v5-operational-repair-20261015-v4
+Environment=PYTHONPATH=/root/nse-v5-release
+ExecStart=/root/nse-engine-v2-release/.venv/bin/python /root/nse-v5-release/scripts/v5_scheduled_reload.py
+Restart=on-failure
+RestartSec=60
+NoNewPrivileges=false
+

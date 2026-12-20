@@ -1,0 +1,105 @@
+{
+  "protocol_version": "cp5-sealed-holdout-protocol-v2-cas-aware",
+  "protocol_hash": "e71773af1e5ca68cb71820ffc98747361f4514c350aa4201420a0b81993119d4",
+  "predecessor_protocol_hash": "32be43c8f6cda7be64bf12b0ab336414454ebb295f00f8d6535d74a084b99f64",
+  "predecessor_protocol_commit": "14f2314069b473f3544f701c98efbee22db5586e",
+  "technical_invalidation_reason": "TECHNICAL_PROTOCOL_INVALIDATION_MARKET_STRUCTURE",
+  "failed_acquisition_evidence_commit": "b7c72c9e8d81610eec9c1048394aa5a167378bc0",
+  "sealed_holdout_contaminated": false,
+  "universe_hash": "af271a5efef0f41ea157629553319635538871a884528f67e789d26c2640079b",
+  "pre_cutoff_corpus_hash": "24922f42d5da940e5bed3e227cbafa9f35b64f035a9dc49c13044c9aa13fa61f",
+  "development_max_date": "2026-07-09",
+  "sealed_start": "2026-07-10",
+  "sealed_end": "2026-10-08",
+  "calendar_hash": "cda21a4fec94680b1b8056b2b3e1944674a8bfd3257267f55a06198701f89ab2",
+  "cas_policy": {
+    "effective_date": "2026-08-03",
+    "phase": "PHASE_1",
+    "applicability": "cash_segment_stocks_with_derivative_contracts",
+    "cas_cts_end": "15:15:00",
+    "auction_start": "15:15:00",
+    "auction_end": "15:35:00",
+    "non_cas_cts_end": "15:30:00",
+    "evidence": {
+      "sebi_circular": {
+        "reference": "HO/47/11/11(3)2025-MRD-POD2/I/2765/2026",
+        "date": "2026-01-16",
+        "url": "https://www.sebi.gov.in/legal/circulars/jan-2026/introduction-of-closing-auction-session-cas-in-the-equity-cash-segment-and-certain-modifications-in-the-pre-open-auction-session_99122.html"
+      },
+      "nse_cas_page": {
+        "url": "https://www.nseindia.com/static/products-services/closing-auction-session",
+        "circulars": ["NSE/CMTR/72394", "NSE/CMTR/73362", "NSE/CMTR/73845", "NSE/CMTR/74466"]
+      },
+      "nse_cm_security_master_2026_08_03": {
+        "url": "https://nsearchives.nseindia.com/content/cm/NSE_CM_security_03082026.csv.gz",
+        "sha256": "c61c505973befcf041acd8900339b6c3b595aae18283726b4725661c29be8359",
+        "eligibility_field": "ElgbltyClsgAuctnSsn",
+        "matching_records": 20
+      },
+      "nse_fo_contract_2026_08_03": {
+        "url": "https://nsearchives.nseindia.com/content/fo/NSE_FO_contract_03082026.csv.gz",
+        "sha256": "074b5ee3ca3ac59963598b4e241b4686bef61c4c9a8d8241612e10dcc9e1ec12",
+        "matching_underlyings": 20
+      }
+    }
+  },
+  "universe": [
+    {"symbol": "HDFCBANK", "security_id": "1333", "cas_eligible_2026_08_03": true},
+    {"symbol": "RELIANCE", "security_id": "2885", "cas_eligible_2026_08_03": true},
+    {"symbol": "ICICIBANK", "security_id": "4963", "cas_eligible_2026_08_03": true},
+    {"symbol": "SBIN", "security_id": "3045", "cas_eligible_2026_08_03": true},
+    {"symbol": "BHARTIARTL", "security_id": "10604", "cas_eligible_2026_08_03": true},
+    {"symbol": "INFY", "security_id": "1594", "cas_eligible_2026_08_03": true},
+    {"symbol": "BSE", "security_id": "19585", "cas_eligible_2026_08_03": true},
+    {"symbol": "VEDL", "security_id": "3063", "cas_eligible_2026_08_03": true},
+    {"symbol": "ETERNAL", "security_id": "5097", "cas_eligible_2026_08_03": true},
+    {"symbol": "TCS", "security_id": "11536", "cas_eligible_2026_08_03": true},
+    {"symbol": "LT", "security_id": "11483", "cas_eligible_2026_08_03": true},
+    {"symbol": "M&M", "security_id": "2031", "cas_eligible_2026_08_03": true},
+    {"symbol": "BEL", "security_id": "383", "cas_eligible_2026_08_03": true},
+    {"symbol": "ADANIPOWER", "security_id": "17388", "cas_eligible_2026_08_03": true},
+    {"symbol": "TATASTEEL", "security_id": "3499", "cas_eligible_2026_08_03": true},
+    {"symbol": "MARUTI", "security_id": "10999", "cas_eligible_2026_08_03": true},
+    {"symbol": "INDIGO", "security_id": "11195", "cas_eligible_2026_08_03": true},
+    {"symbol": "HINDALCO", "security_id": "1363", "cas_eligible_2026_08_03": true},
+    {"symbol": "IDEA", "security_id": "14366", "cas_eligible_2026_08_03": true},
+    {"symbol": "ITC", "security_id": "1660", "cas_eligible_2026_08_03": true}
+  ],
+  "session_regimes": {
+    "REGIME_PRE_CAS": {"when": "date < 2026-08-03", "raw_cts": "09:15:00..15:29:00", "expected_cts_bars": 375},
+    "REGIME_CAS_ELIGIBLE": {"when": "date >= 2026-08-03 and symbol.cas_eligible_2026_08_03", "raw_cts": "09:15:00..15:14:00", "expected_cts_bars": 360, "cas_auction": "15:15:00..15:35:00", "auction_in_primary_minute_corpus": false},
+    "REGIME_NON_CAS": {"when": "date >= 2026-08-03 and not symbol.cas_eligible_2026_08_03", "raw_cts": "09:15:00..15:29:00", "expected_cts_bars": 375}
+  },
+  "common_model_window": {
+    "raw": "09:15:00..15:14:59",
+    "canonical_completed": "09:16:00..15:15:00",
+    "expected_1m_bars": 360,
+    "development_eligibility": "required_for_all_future_feature_target_and_model_research"
+  },
+  "horizon_eligibility": {
+    "rule": "entire_future_target_horizon_must_complete_by_15:15:00_common_continuous_session_end",
+    "latest_eligible_decision_canonical_time": {"5m": "15:10:00", "15m": "15:00:00", "30m": "14:45:00", "60m": "14:15:00"}
+  },
+  "normalization": {
+    "version": "cp5-dhan-normalization-v2-cas-aware",
+    "source_timestamp_convention": "Dhan_start_labelled_1_minute_bars",
+    "raw_to_canonical": "+1_minute_timestamp_only",
+    "pre_cas_canonical": "09:16:00..15:30:00",
+    "cas_eligible_canonical": "09:16:00..15:15:00",
+    "non_cas_canonical": "09:16:00..15:30:00",
+    "cas_auction": "excluded_from_primary_continuous_minute_corpus",
+    "invalid_rows": "quarantine",
+    "no_forward_fill": true,
+    "no_interpolation": true,
+    "no_synthetic_candles": true,
+    "special_session_policy": "exclude_structurally_different_special_sessions"
+  },
+  "structural_metadata_policy": ["API success/failure", "symbol/security ID", "requested date boundaries", "regime", "CAS eligibility", "timestamps for coverage validation", "schema", "array lengths", "row counts", "file byte sizes", "SHA-256 hashes", "expected bars", "missing expected timestamp counts", "duplicate timestamp counts", "quarantine counts", "integrity/checksum results"],
+  "economic_access": {"before_unseal": "BLOCKED", "economic_values_displayed": false, "economic_statistics_computed": false, "no_post_sealed_end_access": true},
+  "acquisition": {"endpoint": "Dhan read-only historical 1-minute endpoint", "interval": "1", "authentication_boundary": "existing secured VPS V2 auth; credentials never copied to Windows", "request_bounds": "exact non-overlapping dates 2026-07-10..2026-10-08", "order_endpoints": false, "raw_representation": "immutable deterministic gzip JSON exact response envelope"},
+  "sealed_storage": {"root": "C:/NSE2-CP5/sealed/holdout_v2", "raw": "raw", "normalized": "normalized", "manifests": "manifests", "locks": "locks", "sentinel": "SEALED_DO_NOT_OPEN", "no_development_discovery": true},
+  "seal_state_machine": {"initial": "SEALED", "acquisition": "ACQUIRING", "qc": "STRUCTURAL_QC", "success": "SEALED_LOCKED", "unseal_in_this_task": false, "economic_access_before_unseal": "BLOCKED"},
+  "evaluation_protocol": {"one_shot": true, "failed_evaluation": "EDGE_PROVEN=NO; no tuning or retry", "unseal_state_transition": "SEALED -> UNSEALED_ONCE exactly once"},
+  "technical_invalidation_policy": {"allowed_causes": ["corrupted acquisition", "wrong symbol/security mapping", "implementation defect violating frozen specification", "timestamp transformation defect", "evaluator mismatch"], "bad_model_performance_is_not_invalidation": true},
+  "safety_state": {"edge_proven": "NO", "paper_auto_ready": "NO", "post_cutoff_data_accessed": false, "real_order_capability_present": "NO"}
+}

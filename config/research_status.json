@@ -1,0 +1,20 @@
+{
+  "schema_version": "nse-v2-research-closure-v1",
+  "research_program_complete": true,
+  "research_program_result": "NO_PROVEN_EDGE",
+  "edge_proven": false,
+  "sealed_unseal_count": 0,
+  "sealed_final_state": "SEALED_LOCKED",
+  "generations": {
+    "G1": "TERMINATED_NO_ROBUST_EDGE",
+    "G2": "TERMINATED_NO_ROBUST_EDGE",
+    "G3_F1": "TERMINATED_NO_ROBUST_EDGE",
+    "G3_F2": "CLOSED_NO_RESEARCH_GRADE_INFORMATION",
+    "G4": "CLOSED_NO_RESEARCH_GRADE_INFORMATION"
+  },
+  "accepted_hashes": {
+    "g3_f2_closure": "da9538c4a648d119a9f2e7b337eb1cbbdc2362a849db22a4e78351749224a639",
+    "g4_blocker": "fd9927c226e7ef3d75dc79bb4216f6cb1826d73e9d836c660744e38a2c194d0d3",
+    "final_g4_feasibility_commit": "720b0fadbb38542e86f4e4ec2d395a9bcffc3d8b"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "spec_version": "cp5-pre-cutoff-acquisition-v1",
+  "universe_hash": "af271a5efef0f41ea157629553319635538871a884528f67e789d26c2640079b",
+  "selection_cutoff": "2026-07-09",
+  "common_start_date": "2021-10-08",
+  "exchange_segment": "NSE_EQ",
+  "instrument": "EQUITY",
+  "interval": "1m",
+  "symbols": [
+    {"symbol": "HDFCBANK", "security_id": "1333"},
+    {"symbol": "RELIANCE", "security_id": "2885"},
+    {"symbol": "ICICIBANK", "security_id": "4963"},
+    {"symbol": "SBIN", "security_id": "3045"},
+    {"symbol": "BHARTIARTL", "security_id": "10604"},
+    {"symbol": "INFY", "security_id": "1594"},
+    {"symbol": "BSE", "security_id": "19585"},
+    {"symbol": "VEDL", "security_id": "3063"},
+    {"symbol": "ETERNAL", "security_id": "5097"},
+    {"symbol": "TCS", "security_id": "11536"},
+    {"symbol": "LT", "security_id": "11483"},
+    {"symbol": "M&M", "security_id": "2031"},
+    {"symbol": "BEL", "security_id": "383"},
+    {"symbol": "ADANIPOWER", "security_id": "17388"},
+    {"symbol": "TATASTEEL", "security_id": "3499"},
+    {"symbol": "MARUTI", "security_id": "10999"},
+    {"symbol": "INDIGO", "security_id": "11195"},
+    {"symbol": "HINDALCO", "security_id": "1363"},
+    {"symbol": "IDEA", "security_id": "14366"},
+    {"symbol": "ITC", "security_id": "1660"}
+  ],
+  "endpoint": "https://api.dhan.co/v2/charts/intraday",
+  "request_window": {
+    "construction": "inclusive calendar-date windows from common_start_date through selection_cutoff",
+    "calendar_days": 60,
+    "maximum_supported_calendar_days": 90,
+    "no_overlap": true,
+    "request_bounds_are_date_only": true
+  },
+  "retry_policy": {
+    "max_attempts_per_request": 4,
+    "transient_statuses": [429, 500, 502, 503, 504],
+    "backoff_seconds": [5, 15, 30],
+    "auth_refresh_on_401_or_403": "one refresh through existing V2 auth subsystem, then retry once"
+  },
+  "authentication": {
+    "boundary": "secured nse-vps only",
+    "implementation": "/root/nse-engine-v2/nse_v2/auth.py",
+    "credentials_on_windows": false,
+    "profile_validate_before_use": true,
+    "token_refresh": "existing acquire_token flow; cache only"
+  },
+  "raw_storage": {
+    "directory": "data/raw/cp5_20_v1",
+    "representation": "deterministic gzip JSON containing request metadata and exact Dhan response payload",
+    "compression": "gzip-mtime-zero",
+    "checksum": "SHA-256",
+    "secrets_excluded": true
+  },
+  "source_response_validation": [
+    "HTTP/API success",
+    "equal OHLCV/timestamp array lengths",
+    "parseable epoch timestamps",
+    "request-date containment",
+    "timestamp <= 2026-07-09 23:59:59 IST",
+    "finite OHLCV",
+    "OHLC invariants",
+    "non-negative volume",
+    "stable ascending source ordering",
+    "duplicate timestamp detection"
+  ],
+  "source_timestamp_convention": "Dhan intraday timestamps are preserved as returned and interpreted as start-labelled one-minute bars",
+  "normalization": {
+    "version": "cp5-dhan-normalization-v1",
+    "regular_source_window": "09:15:00..15:29:00 Asia/Kolkata",
+    "completed_bar_timestamp": "source timestamp plus one minute, yielding 09:16:00..15:30:00",
+    "no_forward_fill": true,
+    "no_interpolation": true,
+    "no_synthetic_ohlcv": true,
+    "invalid_rows": "quarantine"
+  },
+  "resume": {
+    "state_file": "data/raw/cp5_20_v1/acquisition_state.json",
+    "verified_chunk_requires": ["file_exists", "byte_count_match", "sha256_match", "response_validation_pass"],
+    "states": ["PENDING", "FETCHING", "VERIFIED", "FAILED_RETRYABLE", "FAILED_FINAL"]
+  },
+  "calendar": {
+    "timezone": "Asia/Kolkata",
+    "expected_completed_session": "09:16:00..15:30:00 inclusive",
+    "calendar_source": "nse_v2.cp5_freeze frozen CP5 calendar",
+    "gap_policy": "represent missing bars and dates in continuity metadata; never synthesize"
+  },
+  "transformation_version": "cp5-pre-cutoff-corpus-v1"
+}

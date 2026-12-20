@@ -1,0 +1,40 @@
+{
+  "runtime": "V4_S2_PROSPECTIVE_SHADOW",
+  "enabled": false,
+  "runtime_status": "ARCHIVED_NOT_AUTHORIZED_AFTER_DEVELOPMENT_FAILURE",
+  "terminal_state_config": "config/v4_route_b_terminal_state.json",
+  "candidate_id": "V4_S2_BAR_VWAP_EXTREME_REVERSION_V1",
+  "candidate_hash": "6b0c89cc186ac29ba31a06b414c985b2e921b3e8d75afcb49820c376b10270b5",
+  "protocol_hash": "cf78aa79e475f3ddfb66a495a2ea4ccebd2334909accd29927b9b6808803f8d8",
+  "prospective_namespace": "s2_prospective_shadow_v1",
+  "prospective_start": "2026-10-14",
+  "start_rule": "next_valid_regular_nse_session_after_candidate_protocol_and_paper_safety_freeze",
+  "release_gates": {
+    "candidate_identity": "PASS",
+    "posix_paper_safety": "PASS",
+    "real_order_firewall": "PASS",
+    "cp3_authority": "PASS",
+    "bootstrap_unit_reconciliation": "PASS",
+    "economic_unit_reconciliation": "PASS",
+    "ledger_isolation": "PASS"
+  },
+  "controls": {
+    "consume_live_data": true,
+    "generate_frozen_signals": true,
+    "paper_simulation": true,
+    "write_prospective_ledger": true,
+    "real_order_api": false,
+    "production_portfolio_mutation": false,
+    "auto_entry": false,
+    "sealed_holdout_access": false,
+    "started": false
+  },
+  "safety": {
+    "edge_proven": false,
+    "paper_auto_ready": false,
+    "auto_entry_hard_blocked": true,
+    "real_order_path_disabled": true,
+    "legacy_v2_sealed_holdout": "RETAIN_LOCKED",
+    "sealed_unseal_count": 0
+  }
+}

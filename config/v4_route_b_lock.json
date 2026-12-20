@@ -1,0 +1,13 @@
+{
+  "program": "V4_ROUTE_B_EXISTING_DATA_FIVE_STRATEGY_SCREEN",
+  "preregistration_commit": "5310870d61bde82d6443fa00424bb6627fc21205",
+  "spec_hashes": {
+    "program": "de00ba9a85537ef437a4380a1affbe08412ceead9997e7a5ce6d8bdf5a5b5cd2",
+    "S1": "da6e251e62b6c04a99e4c2704d7da2e1f69b6b9d219d565350f5cc0ae046e200",
+    "S2": "a9c2cf88d59e161c00773f053a2d7762a8102b7d24f238714931ac8b050357c2",
+    "S3": "ed7dedf456d95f1e3d25561777a0afe9be7f4f2a0869f32125ad761bc8500526",
+    "S4": "06fb068ee0ef63e1546d51a1b9c145d4026cc3b1f41bc3ce003be3226f93a04f",
+    "S5": "13319cd1f639298a7a0a7c592d19afc0b6ab30046c171c32206fcaba3fa63e24"
+  },
+  "economic_access": "only after exact hash and clean ancestry verification"
+}

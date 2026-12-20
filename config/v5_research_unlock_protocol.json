@@ -1,0 +1,19 @@
+{
+  "program_id": "NSE_V5_MICROSTRUCTURE_DATA_PROGRAM",
+  "protocol_status": "FROZEN_MINIMUM_DATA_QUALIFICATION_ONLY",
+  "minimum_qualified_ordinary_sessions": 60,
+  "minimum_calendar_weeks": 12,
+  "minimum_fixed_universe_coverage_percent": 95,
+  "minimum_context_coverage_percent": 95,
+  "required_timestamp_semantics": ["provider_ltt", "local_receipt_utc", "monotonic_receive", "connection_id", "packet_index"],
+  "maximum_session_disconnect_incidents": 0,
+  "maximum_unresolved_raw_frames": 0,
+  "required_restart_recovery": true,
+  "required_immutable_session_hashes": true,
+  "alpha_unlock": false,
+  "economic_test": false,
+  "returns_or_labels": false,
+  "sealed_data_access": false,
+  "real_order_path_disabled": true,
+  "future_strategy_decision": "requires a separately approved research protocol"
+}

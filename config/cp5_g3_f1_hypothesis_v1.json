@@ -1,0 +1,72 @@
+{
+  "schema_version": "cp5-g3-f1-hypothesis-v1",
+  "hypothesis_id": "CP5_G3_F1_VOLATILITY_REGIME_CONDITIONAL_ALPHA",
+  "status_before_results": "PREREGISTERED_NO_RESULTS",
+  "scientific_hypothesis": "Stock-specific short-horizon predictability may be conditional on an external broad-market volatility/regime state that was not represented adequately by the frozen 20-stock OHLCV information alone.",
+  "target_definition": "Predict stock-local short-horizon outcome; do not predict NIFTY direction or trade the index.",
+  "external_information": {
+    "nifty": ["lagged NIFTY returns", "NIFTY short momentum", "NIFTY realized volatility", "NIFTY range/state"],
+    "india_vix": ["VIX level", "lagged VIX changes", "VIX trailing standardized level", "VIX trailing standardized shock"],
+    "interactions": ["stock return relative to NIFTY", "stock return times VIX state", "stock volatility times VIX state"]
+  },
+  "primary_horizons_minutes": [30, 60],
+  "base_stock_feature_count": 4,
+  "base_stock_features": ["stock_ret_5m", "stock_ret_30m", "stock_realized_vol_30m", "stock_volume_z_60m"],
+  "new_external_feature_count": 12,
+  "new_external_features": [
+    "nifty_ret_5m_lag1",
+    "nifty_ret_30m_lag1",
+    "nifty_realized_vol_30m_lag1",
+    "nifty_range_30m_lag1",
+    "vix_level_lag1",
+    "vix_change_5m_lag1",
+    "vix_change_30m_lag1",
+    "vix_level_z_60_sessions_lag1",
+    "vix_change_z_20_sessions_lag1",
+    "stock_ret_30m_minus_nifty_ret_30m",
+    "stock_ret_30m_x_vix_level_z",
+    "stock_vol_30m_x_vix_level_z"
+  ],
+  "total_feature_count": 16,
+  "explicit_symbol_id_feature": false,
+  "validation": {
+    "method": "nested chronological walk-forward",
+    "outer_fold_count": 7,
+    "inner_fold_policy": "3 expanding chronological inner folds; hyperparameters and the single policy specification only; no random split",
+    "purge_and_embargo": "session-aware 60-minute purge/embargo",
+    "prior_research_exposure": true,
+    "outer_fold_role": "unbiased G3 development evaluation, not historically virgin data"
+  },
+  "model_budget": {
+    "max_model_specifications": 4,
+    "max_policy_specifications": 1,
+    "model_specifications": [
+      "ridge_regression_30m",
+      "ridge_regression_60m",
+      "lightgbm_regression_30m",
+      "lightgbm_regression_60m"
+    ],
+    "excluded": ["XGBoost", "CatBoost", "neural networks", "Transformers", "ensembles"]
+  },
+  "costs": {"primary_round_trip_bps": 20, "robustness_round_trip_bps": 30},
+  "advancement_criteria": {
+    "all_gates_required": true,
+    "zero_empty_policy": "Any missing, non-finite, empty, or undefined denominator fails the gate; no gate is passed by omission.",
+    "gates": [
+      {"name": "net20", "formula": "mean(net20 over deduplicated economic trades)", "cost_basis": "20 bps round trip already deducted", "denominator": "number of deduplicated economic trades", "threshold": ">= 5.0 bps"},
+      {"name": "net30", "formula": "mean(net30 over the same trades)", "cost_basis": "30 bps round trip already deducted", "denominator": "number of deduplicated economic trades", "threshold": ">= 0.0 bps"},
+      {"name": "profit_factor", "formula": "sum(max(net20,0)) / abs(sum(min(net20,0)))", "cost_basis": "20 bps round trip", "denominator": "absolute gross losing net20", "threshold": ">= 1.15; positive gross profit with zero losses is infinite; empty/all-zero fails"},
+      {"name": "economic_trades", "formula": "count of deduplicated non-overlapping economic trades", "cost_basis": "20 bps and 30 bps net metrics use frozen costs", "denominator": "count", "threshold": ">= 300"},
+      {"name": "positive_outer_folds", "formula": "count of seven folds with at least one trade and fold net20 P&L > 0", "cost_basis": "20 bps round trip", "denominator": "7 outer folds", "threshold": ">= 5"},
+      {"name": "symbol_concentration", "formula": "top1 <= 0.35, top3 <= 0.55, PnL HHI <= 0.25, effective symbols = 1/HHI >= 4", "cost_basis": "absolute symbol net20 contribution", "denominator": "total absolute symbol net20 contribution", "threshold": "all four sub-gates pass"},
+      {"name": "temporal_concentration", "formula": "absolute best-month net20 contribution / total absolute monthly contribution", "cost_basis": "20 bps round trip", "denominator": "total absolute monthly net20 contribution", "threshold": "<= 0.35"},
+      {"name": "long_short", "formula": "both directions exist, each share >= 0.20, and each direction mean net20 > 0", "cost_basis": "20 bps round trip", "denominator": "all deduplicated trades and each direction count", "threshold": "all conditions pass"},
+      {"name": "max_drawdown", "formula": "maximum peak-to-trough drawdown of chronologically aggregated net20 P&L", "cost_basis": "20 bps round trip", "denominator": "chronological equity curve", "threshold": "<= 5000 bps-equivalent metric units"},
+      {"name": "session_blocks", "formula": "positive active chronological session-block count / active session-block count", "cost_basis": "20 bps round trip", "denominator": "active blocks; frozen implementation uses non-overlapping 20-session blocks", "threshold": ">= 0.60"}
+    ]
+  },
+  "failure_policy": "If any frozen gate fails: G3_F1_STATUS=TERMINATED_NO_ROBUST_EDGE; no threshold, horizon, feature, cost, model, or sealed-holdout changes.",
+  "success_policy": "If every frozen gate passes: G3_F1_STATUS=PROVISIONAL_CHAMPION_FOUND; EDGE_PROVEN=NO and PAPER_AUTO_READY=NO until a separate model/policy freeze.",
+  "hypothesis_hash": "b1a2c334c599c700f2031d07bc8646846d01e0415140bb77b0d4880b975c43da",
+  "advancement_criteria_hash": "424f40cc9b82245ba0702f1b2ef7ab44458fcf4f309bf8a4c2469f551b37c3a3"
+}

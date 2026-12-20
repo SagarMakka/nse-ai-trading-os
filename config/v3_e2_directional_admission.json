@@ -1,0 +1,13 @@
+{
+  "schema_version": "nse-v3-e2-directional-admission-v1",
+  "expert_id": "V3_E2_HIGH_RVOL_OPENING_CONTINUATION_V1",
+  "long_side": "DATA_UNQUALIFIED",
+  "short_side": "DATA_UNQUALIFIED",
+  "directional_admission": "DATA_UNQUALIFIED",
+  "reason": "required point-in-time Top-200 membership and full historical directional execution eligibility are not reconstructed",
+  "frozen_before_economic_access": true,
+  "silent_long_only_conversion_forbidden": true,
+  "sealed_unseal_count": 0,
+  "edge_proven": false,
+  "auto_entry_hard_blocked": true
+}

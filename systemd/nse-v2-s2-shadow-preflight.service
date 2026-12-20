@@ -1,0 +1,20 @@
+[Unit]
+Description=S2 prospective shadow pre-market fail-closed preflight
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=nse
+WorkingDirectory=/root/nse-s2-shadow-release
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/nse-v2-s2-shadow
+Environment=S2_PROSPECTIVE_NAMESPACE=/var/lib/nse-v2-s2-shadow/prospective/s2/6b0c89cc186ac29ba31a06b414c985b2e921b3e8d75afcb49820c376b10270b5
+Environment=PYTHONPATH=/root/nse-s2-shadow-release
+ExecStart=/root/nse-engine-v2-release/.venv/bin/python scripts/v4_s2_prospective_shadow.py --dry-run --amendment --date 2026-10-14
+
+[Install]
+WantedBy=multi-user.target

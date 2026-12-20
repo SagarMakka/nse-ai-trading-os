@@ -1,0 +1,18 @@
+{
+  "schema_version": "nse-v3-research-status-v1",
+  "research_program": "V3",
+  "current_phase": "V3-F0",
+  "status": "DATA_FEASIBILITY_ONLY",
+  "candidate_information_family": "ORIGINAL_QUARTERLY_FINANCIAL_RESULT_ANNOUNCEMENT_EVENTS",
+  "hypothesis_id": null,
+  "hypothesis_exists": false,
+  "model_exists": false,
+  "results_exist": false,
+  "legacy_v2_release": "nse-v2-engine-complete-no-edge-v1",
+  "legacy_sealed_state": "SEALED_LOCKED",
+  "legacy_sealed_unseal_count": 0,
+  "legacy_sealed_economic_content_accessed": false,
+  "economic_analysis_performed": false,
+  "price_returns_accessed": false,
+  "next_boundary": "resolve point-in-time historical announcement archive and revision contract"
+}

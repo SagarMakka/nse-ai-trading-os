@@ -1,0 +1,22 @@
+[Unit]
+Description=PSRR V1 durable non-economic master orchestrator
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nse
+Group=nse
+WorkingDirectory=/var/lib/psrr-v1-master
+ExecStart=/usr/bin/python3 /var/lib/psrr-v1-master/psrr_v1_master_orchestrator.py watch --state-path /var/lib/psrr-v1-master/project_completion_state.json --interval-seconds 300
+Restart=always
+RestartSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/psrr-v1-master /var/lib/psrr-v1-authority-ingest
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+{
+  "schema_version": "cp5-g3-f2-nse-crosscheck-v5.2",
+  "predecessor_hash": "0ac5b75d1f79bcbb01fccdebca63b2932e6be0732e9383df83c9604d410ddbfb",
+  "predecessor_commit": "1c132267c54cb305fbbcdd2ced9336299bc59aff",
+  "original_sample_date": "2024-06-17",
+  "original_date_status": "OFFICIAL_NSE_HOLIDAY",
+  "replacement_rule": "FIRST_SUBSEQUENT_REGULAR_FO_TRADING_DAY",
+  "replacement_sample_date": "2024-06-18",
+  "sample_date_correction_adaptive": false,
+  "economic_information_used_to_select_replacement": false,
+  "expiry_code_mapping": "1_NEAR__2_NEXT__3_FAR",
+  "expiry_code_zero_policy": "INVALID_FOR_THIS_ENDPOINT",
+  "sample_dates": ["2022-06-15", "2023-06-15", "2024-06-18", "2025-06-16", "2026-07-06"],
+  "pre_cutoff_end": "2026-07-09",
+  "sealed_final_state": "SEALED_LOCKED",
+  "sealed_unseal_count": 0,
+  "sealed_economic_content_accessed": false,
+  "post_cutoff_data_used": false
+}

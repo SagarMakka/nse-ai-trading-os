@@ -1,0 +1,151 @@
+{
+  "schema_version": "nse-v3-e2-high-rvol-opening-continuation-v1",
+  "V3_E2_PREREGISTRATION_HASH": "cb550a40114cc850d783e81b1f44e9e55b21b6eb56732b5b36622384669a43f6",
+  "research_program": "V3_STRATEGY_COUNCIL",
+  "expert_id": "V3_E2_HIGH_RVOL_OPENING_CONTINUATION_V1",
+  "state": "PREREGISTERED_DATA_ADMISSION_PENDING",
+  "hypothesis": "In sufficiently liquid NSE equities, unusually high opening participation combined with a confirmed break of the completed 09:15-09:45 opening range may identify persistent directional order flow capable of producing positive same-day continuation after conservative execution costs.",
+  "economic_access": {
+    "data_admission_required": true,
+    "allowed_before_pass": ["coverage", "counts", "missingness", "timestamps", "universe_identity", "signal_opportunity_counts_without_future_returns"],
+    "blocked_before_pass": ["trade_returns", "trade_pnl", "profit_factor", "drawdown", "expectancy", "hit_rate"]
+  },
+  "data_admission": {
+    "required": ["point-in-time historical equity universe", "daily traded value", "1-minute OHLCV", "5-minute canonical bars", "same-clock historical volume", "NIFTY 50 intraday data", "historical trading-session calendar", "historical security identity", "corporate actions", "trading eligibility", "short-side eligibility if short signals are admitted"],
+    "terminal_states": ["PASS", "DATA_UNQUALIFIED", "INCONCLUSIVE"]
+  },
+  "parent_universe": {
+    "instrument_scope": "NSE ordinary cash equities",
+    "top_n": 300,
+    "reconstitution": "monthly",
+    "ranking": "median DAILY_TRADED_VALUE over preceding 60 completed regular sessions",
+    "availability": "prior month-end only",
+    "tie_break": "ascending event-time ISIN",
+    "historical_identity_required": true,
+    "present_day_survivor_substitution_forbidden": true
+  },
+  "e2_universe": {"selection": "TOP_200_OF_PARENT", "optimize_n_after_results": false},
+  "session": {
+    "scope": "regular NSE cash-equity sessions only",
+    "exclude": ["holidays", "special sessions", "abnormal/nonstandard sessions unless separately classified"],
+    "cas_participation": false,
+    "flat_by": "14:45 IST",
+    "overnight": false
+  },
+  "opening_range": {
+    "start": "09:15:00",
+    "end": "09:45:00",
+    "completed_information_only": true,
+    "high": "highest eligible high in completed opening window",
+    "low": "lowest eligible low in completed opening window",
+    "alternate_durations_forbidden": true
+  },
+  "relative_volume": {
+    "today_window": "09:15 through 09:45",
+    "lookback_sessions": 20,
+    "comparison": "same clock interval on previous 20 eligible regular sessions",
+    "aggregator": "median",
+    "formula": "V_TODAY / median(previous_20_same_clock_opening_volumes)",
+    "threshold": 1.5,
+    "full_day_volume_forbidden": true,
+    "future_volume_forbidden": true
+  },
+  "signal": {
+    "bar_interval": "5-minute canonical completed bars",
+    "window_start": "09:50",
+    "window_end": "11:00",
+    "long": "first completed close strictly above OPENING_RANGE_HIGH",
+    "short": "first completed close strictly below OPENING_RANGE_LOW",
+    "one_first_breakout_per_issuer_day": true,
+    "direction_confirmation": {
+      "stock_return_from_0915": "causal return from accepted 09:15 reference",
+      "nifty_return_from_0915": "same interval",
+      "stock_excess_return": "stock_return - nifty_return",
+      "long": "stock_return > 0 AND stock_excess_return > 0",
+      "short": "stock_return < 0 AND stock_excess_return < 0"
+    },
+    "additional_indicators": "none",
+    "known_earnings_event_exclusion": "exclude only when reliably identifiable before signal time"
+  },
+  "execution": {
+    "earliest_entry": "one minute after signal completion",
+    "historical_bar_label": "SCREENING_APPROXIMATION",
+    "same_breakout_close_fill_forbidden": true,
+    "requirements": ["fresh executable quote", "stale-data PASS", "liquidity PASS", "participation PASS", "CP3 PASS"],
+    "one_attempt_per_issuer_day": true,
+    "reentry": false,
+    "pyramiding": false
+  },
+  "stop_exit": {
+    "long_stop": "OPENING_RANGE_LOW",
+    "short_stop": "OPENING_RANGE_HIGH",
+    "distance_minimum": 0.003,
+    "distance_maximum": 0.02,
+    "outside_distance": "NO TRADE",
+    "profit_target": false,
+    "trailing_target": false,
+    "stop_widening": false,
+    "time_exit": "14:45",
+    "cas_participation": false,
+    "overnight": false
+  },
+  "short_side": {
+    "conceptually_supported": true,
+    "admission_required": "contemporaneous cash-intraday short execution and historical eligibility must be defensible",
+    "silent_long_only_conversion_forbidden": true,
+    "statistics_separate": true
+  },
+  "risk_ceilings": {
+    "authority": "tighter of CP3 and E2; E2 cannot expand CP3",
+    "planned_stop_risk_per_position_nav": 0.001,
+    "position_notional_nav": 0.10,
+    "aggregate_gross_exposure_nav": 0.50,
+    "sector_gross_exposure_nav": 0.20,
+    "max_concurrent_positions": 5,
+    "daily_loss_limit_nav": 0.0075,
+    "maximum_strategy_drawdown_nav": 0.05,
+    "participation_limit": "<=1% preceding completed 5-minute traded volume plus executable-liquidity constraint"
+  },
+  "cost_model": {
+    "units": "rupees first",
+    "components": ["brokerage", "statutory charges", "exchange charges", "GST", "stamp duty", "bid/ask crossing", "latency/adverse movement", "participation impact", "partial fills", "forced exits"],
+    "primary": "max(20 bps round trip, defensible modeled cost)",
+    "stress": "primary + 10 bps",
+    "spread_not_double_charged_when_embedded": true
+  },
+  "development": {
+    "cutoff": "2026-07-09",
+    "blocks": [["2022-07-01", "2023-06-30"], ["2023-07-01", "2024-06-30"], ["2024-07-01", "2025-06-30"], ["2025-07-01", "2026-07-09"]],
+    "earlier_history_allowed_only_for": ["warm-up", "universe construction"],
+    "minimum_trades": 500,
+    "minimum_active_sessions": 120,
+    "minimum_issuers": 40,
+    "blocks_are_not_final_holdouts": true
+  },
+  "development_gates": {
+    "primary_net_expectancy_bps_min": 10,
+    "stress_net_expectancy_bps_min": 0,
+    "equal_trade_weighted_primary_expectancy": "> 0",
+    "profit_factor_min": 1.15,
+    "positive_blocks_min": 3,
+    "drawdown_nav_max": 0.05,
+    "delayed_entry_sensitivity": "positive",
+    "defects_forbidden": ["execution", "accounting", "risk", "data leakage", "point-in-time"]
+  },
+  "concentration_gates": {
+    "issuer_trade_share_max": 0.20,
+    "issuer_positive_profit_share_max": 0.20,
+    "top_3_positive_profit_share_max": 0.50,
+    "sector_positive_profit_share_max": 0.50,
+    "remove_best_issuer_remaining_net_pnl": "> 0",
+    "remove_best_calendar_quarter_remaining_net_pnl": "> 0"
+  },
+  "statistics": {"one_sided_confidence": 0.9833, "daily_returns_include_zero_trade_days": true, "bootstrap_replications": 10000, "primary_block_sessions": 5, "sensitivity_block_sessions": 20, "trade_independence_assumption": false},
+  "prospective_contract": {"minimum_trades": 300, "minimum_sessions": 60, "minimum_issuers": 30, "maximum_regular_sessions": 252, "blocks": 4, "sessions_per_block": 63, "positive_blocks_min": 3, "extension_forbidden": true},
+  "legacy_sealed_holdout": {"state": "RETAIN_LOCKED", "unseal_count": 0, "economic_access": false},
+  "edge_proven": false,
+  "paper_auto_ready": false,
+  "auto_entry_hard_blocked": true,
+  "meta_selector_state": "NOT_ALLOWED_YET",
+  "hash_excludes": ["preregistration_hash"]
+}

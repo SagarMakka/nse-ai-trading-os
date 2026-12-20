@@ -1,0 +1,8 @@
+/var/lib/psrr-v1-master/orchestrator_audit.jsonl {
+    daily
+    rotate 30
+    compress
+    missingok
+    notifempty
+    create 0600 nse nse
+}

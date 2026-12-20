@@ -1,0 +1,11 @@
+[Unit]
+Description=Start NSE V2 S2 prospective shadow session on regular weekdays
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 08:45:00 Asia/Kolkata
+Persistent=false
+Unit=nse-v2-s2-shadow-session.service
+
+[Install]
+WantedBy=timers.target
+

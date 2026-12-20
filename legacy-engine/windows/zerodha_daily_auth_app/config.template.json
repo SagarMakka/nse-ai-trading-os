@@ -1,0 +1,15 @@
+{
+  "server_host": "192.0.2.10",
+  "server_user": "root",
+  "server_project_path": "/root/nse-trading-engine",
+  "remote_auth_command": "cd /root/nse-trading-engine && source venv/bin/activate && nse-zerodha-auth --request-token-stdin --complete",
+  "callback_host": "127.0.0.1",
+  "callback_port": 18765,
+  "callback_path": "/zerodha/callback",
+  "api_key": "<ZERODHA_API_KEY>",
+  "browser": "auto",
+  "timeout_seconds": 240,
+  "auto_stop_code_process": false,
+  "auto_stop_stale_helper": true,
+  "debug": false
+}

@@ -1,0 +1,34 @@
+{
+  "candidate_id": "V4_S2_BAR_VWAP_EXTREME_REVERSION_V1",
+  "candidate_hash": "6b0c89cc186ac29ba31a06b414c985b2e921b3e8d75afcb49820c376b10270b5",
+  "candidate_hash_inputs": {
+    "program_hash": "de00ba9a85537ef437a4380a1affbe08412ceead9997e7a5ce6d8bdf5a5b5cd2",
+    "strategy_hash": "a9c2cf88d59e161c00773f053a2d7762a8102b7d24f238714931ac8b050357c2",
+    "corpus_hash": "24922f42d5da940e5bed3e227cbafa9f35b64f035a9dc49c13044c9aa13fa61f",
+    "universe_hash": "af271a5efef0f41ea157629553319635538871a884528f67e789d26c2640079b",
+    "code_commit": "c5d65ec03b527fd5a2ced03ea130515475c2e162"
+  },
+  "s2_specification": "config/v4_s2_bar_vwap_extreme_reversion_v1.json",
+  "execution": {
+    "regular_nse_sessions_only": true,
+    "start_labelled_raw_bars": true,
+    "paper_fill_model": "existing_frozen_route_b_model",
+    "no_refit": true,
+    "no_retune": true
+  },
+  "risk": {
+    "current_nav_sizing": true,
+    "daily_loss_gate": true,
+    "gross_exposure_gate": true,
+    "position_count_gate": true,
+    "cp3_supremacy": true
+  },
+  "safety": {
+    "edge_proven": false,
+    "paper_auto_ready": false,
+    "auto_entry_hard_blocked": true,
+    "real_order_path_disabled": true,
+    "legacy_sealed_holdout": "RETAIN_LOCKED",
+    "sealed_unseal_count": 0
+  }
+}

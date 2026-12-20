@@ -1,0 +1,125 @@
+{
+  "schema_version": "cp5-g3-information-candidates-v1",
+  "research_scope": {
+    "host": "VICTUS",
+    "root": "C:/NSE2-CP5",
+    "repo_branch": "cp5-local-alpha-research",
+    "development_start": "2021-10-08",
+    "development_max_date": "2026-07-09",
+    "g3_common_start_candidate": "2021-10-11",
+    "sealed_start": "2026-07-10",
+    "sealed_end": "2026-10-08",
+    "sealed_final_state": "SEALED_LOCKED",
+    "sealed_unseal_count": 0,
+    "sealed_economic_content_accessed": false,
+    "post_cutoff_data_used": false,
+    "g3_results_exist": false,
+    "modeling_executed": false,
+    "production_modified": false
+  },
+  "official_evidence_urls": [
+    "https://dhanhq.co/docs/v2/historical-data/",
+    "https://dhanhq.co/docs/v2/expired-options-data/",
+    "https://dhanhq.co/docs/v2/instruments/",
+    "https://dhanhq.co/docs/v2/annexure/",
+    "https://dhanhq.co/docs/v2/option-chain/",
+    "https://dhanhq.co/docs/v2/releases/",
+    "https://images.dhan.co/api-data/api-scrip-master.csv"
+  ],
+  "observed_read_only_probes": {
+    "ssh_hostname": "nse-ai-trading-os",
+    "dhan_auth": "EXISTING_V2_FLOW_VALIDATED; TOKEN_GENERATION_RATE_LIMIT_OBSERVED",
+    "instrument_master": {
+      "http_status": 200,
+      "bytes": 26116616,
+      "index_mappings": {
+        "NIFTY": {"security_id": "13", "exchange_segment": "IDX_I", "instrument": "INDEX"},
+        "BANKNIFTY": {"security_id": "25", "exchange_segment": "IDX_I", "instrument": "INDEX"},
+        "INDIA_VIX": {"security_id": "21", "exchange_segment": "IDX_I", "instrument": "INDEX"}
+      },
+      "current_futidx_rows": 18,
+      "current_futidx_expiry_range": ["2026-10-27 14:30:00", "2026-12-29 14:30:00"]
+    },
+    "index_intraday": {
+      "endpoint": "/v2/charts/intraday",
+      "interval": "5",
+      "pre_cutoff_probe_dates": ["2021-10-11", "2026-07-08"],
+      "symbols": ["NIFTY", "BANKNIFTY", "INDIA_VIX"],
+      "observed_http_status": 200,
+      "observed_response_arrays": ["open", "high", "low", "close", "timestamp", "volume"],
+      "economic_values_printed": false
+    },
+    "futures_intraday": {
+      "endpoint": "/v2/charts/intraday",
+      "instrument": "FUTIDX",
+      "interval": "1",
+      "oi_requested": true,
+      "observed_http_status": 200,
+      "observed_response_arrays": ["open", "high", "low", "close", "timestamp", "volume", "open_interest"],
+      "historical_contract_identity_proven": false
+    },
+    "rolling_options": {
+      "endpoint": "/v2/charts/rollingoption",
+      "instrument": "OPTIDX",
+      "underlying_security_id": "13",
+      "probe_dates": ["2021-10-11", "2024-06-03", "2026-07-08"],
+      "expiry_flags": ["WEEK", "MONTH"],
+      "relative_strikes": ["ATM", "ATM+1"],
+      "observed_http_status": 200,
+      "observed_fields": ["timestamp", "iv", "oi", "volume", "strike", "spot"],
+      "relative_contract_semantics_auditable": false,
+      "economic_values_printed": false
+    },
+    "stock_derivatives": {
+      "current_master_only": true,
+      "all_frozen_symbols_have_current_futstk_and_optstk_rows": true,
+      "historical_membership_source_found": false,
+      "point_in_time_eligibility_proven": false
+    }
+  },
+  "candidates": {
+    "G3-A": {
+      "information_set": ["INDEX_STATE", "NIFTY_FUTURES_BASIS_OI", "INDIA_VIX"],
+      "status": "PARTIAL",
+      "historical_completeness": "HIGH_FOR_INDEX_AND_VIX; PARTIAL_FOR_FUTURES_MAPPING",
+      "point_in_time_correctness": "PARTIAL",
+      "survivorship_risk": "LOW_TO_MEDIUM",
+      "complexity": "MEDIUM",
+      "reproducibility": "MEDIUM",
+      "storage_estimate": "0.25-1.20 GiB",
+      "live_availability": "PARTIAL",
+      "decision": "RECOMMENDED_FOR_PREREGISTRATION_ONLY_AFTER_MAPPING_DESIGN"
+    },
+    "G3-B": {
+      "information_set": ["INDEX_STATE", "NIFTY_FUTURES_BASIS_OI", "INDIA_VIX", "NIFTY_OPTIONS_IV_OI_SKEW"],
+      "status": "PARTIAL",
+      "historical_completeness": "HIGH_STRUCTURAL_ENDPOINT_COVERAGE",
+      "point_in_time_correctness": "PARTIAL_UNTIL_ROLLING_SEMANTICS_ARE_FORMALLY_AUDITED",
+      "survivorship_risk": "MEDIUM",
+      "complexity": "HIGH",
+      "reproducibility": "MEDIUM",
+      "storage_estimate": "1.25-5.20 GiB",
+      "live_availability": "PARTIAL",
+      "decision": "NOT_RECOMMENDED_AS_FIRST_G3"
+    },
+    "G3-C": {
+      "information_set": ["G3-B", "POINT_IN_TIME_STOCK_FUTURES_STATE"],
+      "status": "BLOCKED_PENDING_HISTORICAL_FNO_MEMBERSHIP_AND_MAPPING",
+      "historical_completeness": "UNVERIFIED",
+      "point_in_time_correctness": "UNVERIFIED",
+      "survivorship_risk": "HIGH",
+      "complexity": "VERY_HIGH",
+      "reproducibility": "LOW_UNTIL_MEMBERSHIP_SOURCE_EXISTS",
+      "storage_estimate": "3.25-17.20 GiB",
+      "live_availability": "YES_CURRENT_ONLY",
+      "decision": "DO_NOT_PREREGISTER"
+    }
+  },
+  "recommendation": {
+    "recommended_information_set": "G3-A",
+    "reason": "It adds genuinely new broad-market state while minimizing relative-strike and stock-F&O survivorship risk; a preregistration must first specify a point-in-time futures contract map and reject unresolved roll periods.",
+    "feasibility": "PARTIAL",
+    "next_action": "PREREGISTER_ONE_G3_HYPOTHESIS_USING_G3-A_BEFORE_BULK_ACQUISITION_OR_MODEL_EVALUATION"
+  },
+  "hash": "0bd9fe0b65c8769ff10ac4e5140ecd5f9beb0178135d73f6233e2feb671ecb80"
+}

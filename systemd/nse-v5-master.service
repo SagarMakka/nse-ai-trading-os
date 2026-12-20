@@ -1,0 +1,26 @@
+[Unit]
+Description=NSE V5 data-only master supervisor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nse
+WorkingDirectory=/root/nse-v5-release
+Environment=NSE_V5_ROOT=/var/lib/nse-v5
+Environment=NSE_V5_RELEASE_ID=v5-operational-repair-20261015-v4
+Environment=NSE_V5_RUNTIME_ROOT=/run/nse-v5
+Environment=NSE_V5_CAPTURE_LOCK=/run/nse-v5/capture.lock
+Environment=PYTHONPATH=/root/nse-v5-release
+RuntimeDirectory=nse-v5
+RuntimeDirectoryMode=0770
+ExecStart=/root/nse-engine-v2-release/.venv/bin/python -m nse_v5.supervisor
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/nse-v5 /var/log/nse-v5 /run/nse-v5
+
+[Install]
+WantedBy=multi-user.target

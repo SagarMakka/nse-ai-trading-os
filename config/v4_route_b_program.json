@@ -1,0 +1,43 @@
+{
+  "program": "V4_ROUTE_B_EXISTING_DATA_FIVE_STRATEGY_SCREEN",
+  "spec_version": "v1",
+  "data": {
+    "universe_hash": "af271a5efef0f41ea157629553319635538871a884528f67e789d26c2640079b",
+    "corpus_hash": "24922f42d5da940e5bed3e227cbafa9f35b64f035a9dc49c13044c9aa13fa61f",
+    "symbols": ["HDFCBANK","RELIANCE","ICICIBANK","SBIN","BHARTIARTL","INFY","BSE","VEDL","ETERNAL","TCS","LT","M&M","BEL","ADANIPOWER","TATASTEEL","MARUTI","INDIGO","HINDALCO","IDEA","ITC"],
+    "development_start": "2022-07-01",
+    "development_end": "2026-07-09",
+    "warmup_start": "2021-10-08",
+    "blocks": [["2022-07-01","2023-06-30"],["2023-07-01","2024-06-30"],["2024-07-01","2025-06-30"],["2025-07-01","2026-07-09"]]
+  },
+  "safety": {"sealed_access": false, "edge_proven": false, "paper_auto_ready": false, "auto_entry_hard_blocked": true, "real_order_path_disabled": true},
+  "common": {
+    "regular_sessions_only": true,
+    "raw_bars_start_labelled": true,
+    "entry": "first valid raw 1m OPEN at least signal completion + 1 minute; maximum 3 minute delay",
+    "scheduled_exit": "first valid raw 1m OPEN at or after 14:45; maximum 5 minute tolerance",
+    "stop": "adverse gap-through open; otherwise stop price; same-bar stop first",
+    "extreme_overnight_gap_exclusion": 0.25,
+    "initial_nav": 1000000,
+    "cost_primary_bps_per_leg": 20,
+    "cost_stress_bps_per_leg": 30,
+    "position_risk_fraction": 0.001,
+    "position_notional_fraction": 0.10,
+    "gross_exposure_fraction": 0.50,
+    "daily_loss_fraction": 0.0075,
+    "max_drawdown_fraction": 0.05,
+    "max_positions": 5,
+    "minimum_legs": 300,
+    "minimum_active_sessions": 100,
+    "minimum_unique_issuers": 10
+  },
+  "strategies": [
+    "V4_S1_ORB_RVOL_CONTINUATION_V1",
+    "V4_S2_BAR_VWAP_EXTREME_REVERSION_V1",
+    "V4_S3_CROSS_SECTIONAL_RELATIVE_STRENGTH_V1",
+    "V4_S4_OPENING_GAP_FADE_V1",
+    "V4_S5_LATE_DAY_INTRADAY_MOMENTUM_V1"
+  ],
+  "inference": {"hypotheses": 5, "one_sided_alpha": 0.01, "bootstrap_replications": 10000, "bootstrap_block_sessions": 5, "sensitivity_block_sessions": 20},
+  "no_rescue_policy": true
+}

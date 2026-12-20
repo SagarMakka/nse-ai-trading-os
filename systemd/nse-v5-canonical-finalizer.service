@@ -1,0 +1,20 @@
+[Unit]
+Description=NSE V5 canonical raw re-decode and session finalizer
+After=nse-v5-daily-finalizer.service
+StartLimitIntervalSec=1800
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+User=nse
+WorkingDirectory=/root/nse-v5-release
+Environment=NSE_V5_ROOT=/var/lib/nse-v5
+Environment=NSE_V5_RELEASE_ID=v5-operational-repair-20261015-v4
+Environment=PYTHONPATH=/root/nse-v5-release
+ExecStart=/root/nse-engine-v2-release/.venv/bin/python /root/nse-v5-release/scripts/v5_scheduled_finalize.py
+Restart=on-failure
+RestartSec=60
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/nse-v5 /var/log/nse-v5 /run/nse-v5

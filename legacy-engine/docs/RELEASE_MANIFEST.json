@@ -1,0 +1,60 @@
+{
+  "dev_requirements": "requirements-dev.txt",
+  "lock_file": "requirements-lock.txt",
+  "manifest_version": "release-manifest.v1",
+  "mismatches": [],
+  "notes": [
+    "Runtime startup must not run package-manager installs.",
+    "Windows build tooling is pinned separately and must be installed before build.",
+    "Installed-file hashes are reproducibility evidence for this environment; distribution hash locks can be generated in connected CI."
+  ],
+  "packages": [
+    {
+      "expected_version": "0.115.0",
+      "installed_files_sha256": "6bcb7bb12d706cd4d5a33b37f78669c13e1488477bda7541ad4ec7a1a8f14281",
+      "installed_version": "0.115.0",
+      "lock_version": "0.115.0",
+      "name": "fastapi",
+      "ok": true
+    },
+    {
+      "expected_version": "1.0.1",
+      "installed_files_sha256": "b70805bda41b9dd9ce55e3cf98ff2f63345f694b3717dc63d896fc48e39bc3e4",
+      "installed_version": "1.0.1",
+      "lock_version": "1.0.1",
+      "name": "python-dotenv",
+      "ok": true
+    },
+    {
+      "expected_version": "2.32.3",
+      "installed_files_sha256": "8971ac83c94cea7621e43275a5a5eea71bfba28a63a1b3ac44d3e7d11cf2323b",
+      "installed_version": "2.32.3",
+      "lock_version": "2.32.3",
+      "name": "requests",
+      "ok": true
+    },
+    {
+      "expected_version": "0.30.6",
+      "installed_files_sha256": "5ff0be30891048f99f4b7da57b7dc053dc61a19ffcf8656e4ab9e2358609cc4f",
+      "installed_version": "0.30.6",
+      "lock_version": "0.30.6",
+      "name": "uvicorn",
+      "ok": true
+    },
+    {
+      "expected_version": "1.8.0",
+      "installed_files_sha256": "774cc7bedfc2b68e7cfa984df7766170c84137243b536c8236158056a330595b",
+      "installed_version": "1.8.0",
+      "lock_version": "1.8.0",
+      "name": "websocket-client",
+      "ok": true
+    }
+  ],
+  "python_executable": "/usr/bin/python3.12",
+  "python_executable_sha256": "1643dacd9feaedc58f3cc581e4d22577dfe25c09b10282936186ccf0f2e61118",
+  "python_version": "3.12.3",
+  "python_version_runtime": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+  "runtime_requirements": "requirements-runtime.txt",
+  "status": "OK",
+  "windows_build_requirements": "requirements-windows-build.txt"
+}

@@ -1,0 +1,27 @@
+[Unit]
+Description=NSE V2 S2 prospective shadow session (read-only, simulated fills)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=900s
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=nse
+Group=nse
+WorkingDirectory=/root/nse-s2-shadow-release
+EnvironmentFile=-/etc/nse-v2/dhan-auth.env
+Environment=S2_PROSPECTIVE_NAMESPACE=/var/lib/nse-v2-s2-shadow/prospective/s2/6b0c89cc186ac29ba31a06b414c985b2e921b3e8d75afcb49820c376b10270b5
+Environment=PYTHONPATH=/root/nse-s2-shadow-release
+ExecStart=/root/nse-engine-v2-release/.venv/bin/python /root/nse-s2-shadow-release/scripts/v4_s2_shadow_session.py
+Restart=on-failure
+RestartSec=30s
+TimeoutStopSec=30s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/nse-v2-s2-shadow
+StandardOutput=journal
+StandardError=journal
+

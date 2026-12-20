@@ -1,0 +1,45 @@
+{
+  "schema_version": "nse-v3-strategy-council-v1",
+  "research_program": "V3_STRATEGY_COUNCIL",
+  "purpose": "Bounded preregistration of at most three standalone experts; no meta-selector yet.",
+  "council_expert_slots": 3,
+  "approved_experts": 0,
+  "experts": {
+    "E1": {"id": "V3_E1_EARNINGS_CONTINUATION_V1", "state": "CLOSED_DATA_UNQUALIFIED"},
+    "E2": {"id": "V3_E2_HIGH_RVOL_OPENING_CONTINUATION_V1", "state": "CLOSED_DATA_UNQUALIFIED"},
+    "E3": {"id": "V3_E3_QUOTE_CONFIRMED_LIQUIDITY_SHOCK_REVERSION", "state": "CLOSED_DATA_UNQUALIFIED"}
+  },
+  "meta_selector_state": "NOT_APPLICABLE_NO_APPROVED_EXPERTS",
+  "regime_brain_state": "NOT_APPLICABLE_NO_APPROVED_EXPERTS",
+  "legacy_v2_sealed_holdout": "RETAIN_LOCKED",
+  "sealed_unseal_count": 0,
+  "edge_proven": false,
+  "paper_auto_ready": false,
+  "auto_entry_hard_blocked": true,
+  "terminal_closure": {
+    "strategy_council_initial_screen_status": "CLOSED_NO_EXPERT_REACHED_ECONOMIC_TEST",
+    "experts_economically_tested": 0,
+    "experts_approved": 0,
+    "experts_closed_data_unqualified": 3,
+    "common_binding_constraint": "CURRENT_RESEARCH_DATA_ESTATE",
+    "e4_creation_allowed": false,
+    "next_research_decision_required": true,
+    "next_research_decision_scope": "CHOOSE_BETWEEN_DATA_ACQUISITION_FIRST_OR_QUALIFIED_EXISTING_DATA_FIRST",
+    "immutable_prior_artifacts": {
+      "e1_eps_provenance_hash": "ca484bd5f09a5c663091b8026552a7935bd366b2c0f2698a72c1cde823c22573",
+      "e1_eps_provenance_commit": "0eaa94ecae039d189e789a5b27f2ca665c5da915",
+      "e2_data_admission_hash": "1af42582110fc18abf623fed5e93815e21f2bb887341feb4a26af32b6426dd46",
+      "e2_data_admission_commit": "4658c20805ac49a2c390141c865a0fab8d727a23",
+      "e3_data_feasibility_hash": "3747f129f6feec89e307013c1babba0379040ba21e1662788154797e255647d0",
+      "e3_data_feasibility_commit": "c9fa559b585f281aa1a8880dfe1355841175c51c"
+    }
+  },
+  "prohibitions": [
+    "do_not_start_E2_or_E3",
+    "do_not_build_meta_selector",
+    "do_not_open_legacy_sealed_holdout",
+    "do_not_calculate_E1_returns_before_data_admission_pass",
+    "do_not_change_E1_rules_after_results"
+  ],
+  "hash_excludes": ["program_hash"]
+}

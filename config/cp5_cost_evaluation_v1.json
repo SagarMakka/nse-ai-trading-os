@@ -1,0 +1,10 @@
+{
+  "version": "cp5-cost-evaluation-v1",
+  "primary_model": "CP3_DETERMINISTIC_CHARGES_PLUS_FROZEN_SLIPPAGE",
+  "primary_round_trip_cost_bps": 20,
+  "deterministic_cp3_charge_component_round_trip_bps": 10,
+  "explicit_slippage_component_round_trip_bps": 10,
+  "sensitivity_scenarios_round_trip_bps": [10, 20, 30],
+  "cost_application": "evaluation-only; never used to construct statistical targets or features",
+  "threshold_policy": "no final trading thresholds frozen in this task"
+}

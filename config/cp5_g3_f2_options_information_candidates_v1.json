@@ -1,0 +1,152 @@
+{
+  "schema_version": "cp5-g3-f2-options-information-candidates-v1",
+  "audit_scope": {
+    "underlying": "NIFTY",
+    "underlying_security_id": 13,
+    "exchange_segment": "NSE_FNO",
+    "instrument": "OPTIDX",
+    "pre_cutoff_max_date": "2026-07-09",
+    "candidate_common_start": "2021-10-11",
+    "bulk_acquisition": false,
+    "hypothesis_defined": false,
+    "modeling_performed": false,
+    "economic_results_generated": false
+  },
+  "accepted_generational_state": {
+    "g1_status": "TERMINATED_NO_ROBUST_EDGE",
+    "g2_status": "TERMINATED_NO_ROBUST_EDGE",
+    "g3_f1_status": "TERMINATED_NO_ROBUST_EDGE",
+    "g3_f1_negative_result_hash": "a45368c0a54fcfb7a52c2ac035f4df05e78ff796c4b76f95e3312a3cbd15eee0",
+    "generational_status_v2_hash": "150706517ddde79c82583fe132b5bf0669a43c3672157ef7062583e2d1f776bf",
+    "negative_freeze_commit": "9ab95ccf375ba4b6ce2e718ef1d6a3c8e8235769"
+  },
+  "official_sources": [
+    {
+      "id": "dhan_expired_options_data_v2",
+      "url": "https://dhanhq.co/docs/v2/expired-options-data/",
+      "evidence": "POST /v2/charts/rollingoption; minute rolling expired-option data; up to 30 days per request; last five years; relative ATM strikes; OHLC, IV, volume, OI, and spot fields documented"
+    },
+    {
+      "id": "dhan_option_chain_v2",
+      "url": "https://dhanhq.co/docs/v2/option-chain/",
+      "evidence": "Live chain uses underlying security 13 and IDX_I, explicit expiry, and exposes strike-wise price, IV, OI, volume, security_id, and underlying last_price"
+    },
+    {
+      "id": "dhan_annexure_v2",
+      "url": "https://dhanhq.co/docs/v2/annexure/",
+      "evidence": "Expiry codes 0/1/2 are documented as current/near, next, far; OPTIDX and NSE_FNO are documented enums"
+    },
+    {
+      "id": "dhan_releases_v2",
+      "url": "https://dhanhq.co/docs/v2/releases/",
+      "evidence": "Historical expired options are described as not requiring expired-contract security IDs; option-chain rate-limit changes are documented"
+    }
+  ],
+  "documented_contract": {
+    "endpoint": "POST /v2/charts/rollingoption",
+    "supported_intervals_minutes": [1, 5, 15, 25, 60],
+    "max_request_days": 30,
+    "to_date_semantics": "non-inclusive",
+    "rolling_history_lookback": "last 5 years",
+    "expiry_flags": ["WEEK", "MONTH"],
+    "expiry_codes": [0, 1, 2],
+    "relative_strikes_documented": ["ATM", "ATM+1", "ATM-1", "ATM+2", "ATM-2", "ATM+3", "ATM-3", "ATM+10", "ATM-10"],
+    "required_data_fields_documented": ["open", "high", "low", "close", "iv", "volume", "strike", "oi", "spot"],
+    "response_timestamp_field": "timestamp",
+    "expired_option_security_id_reconstruction_required": "NO_DOCUMENTED",
+    "documented_timestamp_semantics": "NOT_SPECIFIED",
+    "documented_oi_update_cadence": "NOT_SPECIFIED",
+    "documented_volume_semantics": "NOT_SPECIFIED",
+    "documented_iv_definition": "NOT_SPECIFIED"
+  },
+  "probe_plan": {
+    "dates": ["2021-10-11", "2022-06-15", "2023-06-15", "2024-06-17", "2025-06-16", "2026-07-06"],
+    "expiry_flags": ["WEEK", "MONTH"],
+    "expiry_codes": [0, 1, 2],
+    "relative_strikes": ["ATM", "ATM-1", "ATM+1"],
+    "option_types": ["CALL", "PUT"],
+    "intervals": [1, 5],
+    "required_data": ["open", "high", "low", "close", "iv", "volume", "strike", "oi", "spot"],
+    "probe_execution_status": "BLOCKED_SSH_GATEWAY_NETWORK_TIMEOUT",
+    "requests_sent": 0,
+    "post_cutoff_requests_sent": 0,
+    "economic_values_retained": false
+  },
+  "findings": {
+    "rolling_options_earliest_retrievable_pre_cutoff_date": "UNVERIFIED_NETWORK_BLOCKED",
+    "historical_raw_timestamp_semantics": "INCONCLUSIVE",
+    "historical_information_available_at": "UNVERIFIED; no timing lag frozen",
+    "atm_assignment_point_in_time_safe": "INCONCLUSIVE",
+    "atm_rounding_rule": "INCONCLUSIVE",
+    "atm_future_information_required": "INCONCLUSIVE",
+    "expirycode_point_in_time_safe": "INCONCLUSIVE",
+    "near_expiry_transition_rule": "INCONCLUSIVE",
+    "next_expiry_transition_rule": "INCONCLUSIVE",
+    "far_expiry_transition_rule": "INCONCLUSIVE",
+    "weekly_history_structurally_stable": "INCONCLUSIVE",
+    "monthly_history_structurally_stable": "INCONCLUSIVE",
+    "iv_field_available": "DOCUMENTED_REQUESTABLE_UNPROBED",
+    "historical_iv_definition_confidence": "LOW",
+    "historical_iv_point_in_time_confidence": "INSUFFICIENT",
+    "oi_field_available": "DOCUMENTED_REQUESTABLE_UNPROBED",
+    "historical_oi_point_in_time_confidence": "INSUFFICIENT",
+    "historical_option_volume_semantics": "INCONCLUSIVE",
+    "rolling_option_spot_parity_with_nifty": "INCONCLUSIVE",
+    "call_put_timestamp_parity": "INCONCLUSIVE",
+    "call_put_strike_parity": "INCONCLUSIVE",
+    "call_put_spot_parity": "INCONCLUSIVE",
+    "cross_strike_timestamp_parity": "INCONCLUSIVE",
+    "cross_strike_spot_parity": "INCONCLUSIVE",
+    "relative_strike_ordering_valid": "INCONCLUSIVE",
+    "historical_live_option_semantic_parity": "PARTIAL_UNVERIFIED",
+    "live_option_capture_5m_operationally_feasible": "PARTIAL"
+  },
+  "live_sources": {
+    "option_chain_endpoint": "POST /v2/optionchain",
+    "expiry_list_endpoint": "POST /v2/optionchain/expirylist",
+    "underlying_scrip": 13,
+    "underlying_segment": "IDX_I",
+    "active_expiry_required": true,
+    "documented_fields": ["exact strike", "implied_volatility", "oi", "volume", "last_price", "security_id", "underlying last_price"],
+    "documented_unique_request_interval": "3 seconds",
+    "semantic_parity": "PARTIAL_UNVERIFIED"
+  },
+  "information_classes": {
+    "A_OPTION_PRICE_STATE": {"historical_available": "DOCUMENTED", "point_in_time_safe": "INCONCLUSIVE", "live_recreatable": "YES", "quality": "UNVERIFIED_HISTORICAL_TIMING", "research_grade": "NO"},
+    "B_IMPLIED_VOLATILITY_STATE": {"historical_available": "DOCUMENTED", "point_in_time_safe": "INSUFFICIENT", "live_recreatable": "YES", "quality": "IV_DEFINITION_UNDOCUMENTED", "research_grade": "NO"},
+    "C_OPEN_INTEREST_STATE": {"historical_available": "DOCUMENTED", "point_in_time_safe": "INSUFFICIENT", "live_recreatable": "YES", "quality": "UPDATE_CADENCE_UNVERIFIED", "research_grade": "NO"},
+    "D_OPTION_VOLUME_STATE": {"historical_available": "DOCUMENTED", "point_in_time_safe": "INCONCLUSIVE", "live_recreatable": "YES", "quality": "INCREMENTAL_VS_CUMULATIVE_UNVERIFIED", "research_grade": "NO"},
+    "E_CALL_PUT_RELATIVE_STATE": {"historical_available": "DOCUMENTED", "point_in_time_safe": "INCONCLUSIVE", "live_recreatable": "PARTIAL", "quality": "PAIR_SYNCHRONIZATION_UNVERIFIED", "research_grade": "NO"},
+    "F_CROSS_STRIKE_RELATIVE_STATE": {"historical_available": "DOCUMENTED", "point_in_time_safe": "INCONCLUSIVE", "live_recreatable": "PARTIAL", "quality": "ATM_MAPPING_UNVERIFIED", "research_grade": "NO"},
+    "G_EXPIRY_STATE": {"historical_available": "DOCUMENTED", "point_in_time_safe": "INCONCLUSIVE", "live_recreatable": "PARTIAL", "quality": "HISTORICAL_TRANSITIONS_UNVERIFIED", "research_grade": "NO"},
+    "H_SPOT_OPTION_RELATION": {"historical_available": "DOCUMENTED", "point_in_time_safe": "INCONCLUSIVE", "live_recreatable": "YES", "quality": "SPOT_PARITY_UNVERIFIED", "research_grade": "NO"}
+  },
+  "storage_estimate": {
+    "coverage_shape": "2021-10-11..2026-07-09; 1-minute; WEEK+MONTH; expiryCode 0/1/2; CALL+PUT; ATM-1/ATM/ATM+1",
+    "raw_bytes": "~1.5 GiB estimate; unverified until response-size probes",
+    "normalized_bytes": "~0.8 GiB estimate; unverified until response-size probes",
+    "request_count": "~1512 at 30-day chunks; exact count depends on valid historical windows",
+    "approx_acquisition_time": "UNVERIFIED; lower-bound ~76 minutes at 3 seconds/request"
+  },
+  "decision": {
+    "g3_f2_information_feasibility": "FAIL",
+    "primary_blockers": [
+      "SSH_GATEWAY_NETWORK_TIMEOUT_PREVENTED_AUTHENTICATED_STRUCTURAL_PROBES",
+      "HISTORICAL_TIMESTAMP_SEMANTICS_UNVERIFIED",
+      "ATM_ASSIGNMENT_AND_ROUNDING_UNVERIFIED",
+      "EXPIRYCODE_HISTORICAL_TRANSITIONS_UNVERIFIED",
+      "HISTORICAL_OI_AND_VOLUME_SEMANTICS_UNVERIFIED",
+      "HISTORICAL_LIVE_SEMANTIC_PARITY_UNVERIFIED"
+    ],
+    "research_grade_information_classes": []
+  },
+  "firewall": {
+    "sealed_final_state": "SEALED_LOCKED",
+    "sealed_unseal_count": 0,
+    "sealed_economic_content_accessed": false,
+    "post_cutoff_data_used": false,
+    "production_modified": false,
+    "real_order_api_invoked": false
+  },
+  "audit_hash": "ef5b513f91029bec4f5695e2e36e70a8a1af5d97c4ca9d3fcafdc73b24f5e8c1"
+}

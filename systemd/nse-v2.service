@@ -1,0 +1,26 @@
+[Unit]
+Description=NSE Engine V2 (application-owned lifecycle)
+After=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=nse
+WorkingDirectory=/root/nse-engine-v2-release
+Restart=on-failure
+RestartSec=2
+KillSignal=SIGTERM
+TimeoutStopSec=15
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+RuntimeDirectory=nse-v2
+RuntimeDirectoryMode=0700
+EnvironmentFile=-/etc/nse-v2/dhan-auth.env
+ProtectSystem=full
+ReadWritePaths=/var/lib/nse-v2 /run/nse-v2
+ExecStart=/root/nse-engine-v2-release/.venv/bin/python -m nse_v2.cli _service-run --state-dir /var/lib/nse-v2 --provider dhan --operation-mode OBSERVE --intelligence-mode SHADOW --universe RELIANCE
+
+[Install]
+WantedBy=default.target

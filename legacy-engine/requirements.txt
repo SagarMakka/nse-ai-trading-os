@@ -1,0 +1,3 @@
+# Runtime dependency entrypoint kept for compatibility with existing scripts.
+# websocket-client is pinned in requirements-runtime.txt.
+-r requirements-runtime.txt

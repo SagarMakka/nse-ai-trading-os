@@ -1,0 +1,85 @@
+{
+  "program": "V4_ROUTE_B",
+  "record_type": "IMMUTABLE_TERMINAL_STATE",
+  "route_b_final_result": "CERTIFIED_NO_APPROVED_STRATEGY",
+  "route_b_state": "COMPLETE_NO_APPROVED_STRATEGY_AFTER_CANONICAL_RECERTIFICATION",
+  "strategies": {
+    "S1": "NO_ROBUST_EDGE",
+    "S2": "NO_ROBUST_EDGE",
+    "S3": "NO_ROBUST_EDGE",
+    "S4": "NO_ROBUST_EDGE",
+    "S5": "NO_ROBUST_EDGE"
+  },
+  "valid_economic_test_count": 5,
+  "final_pass_count": 0,
+  "final_fail_count": 5,
+  "scientific_conclusion": "All five frozen Route B strategies completed valid economic development tests. None passed the frozen robustness gates. S2's earlier apparent pass was invalidated after canonical reference arbitration identified non-frozen and noncausal implementation defects. Under the corrected frozen specification, S2 also failed development.",
+  "s2": {
+    "canonical_candidates": 4459,
+    "canonical_trades": 3972,
+    "primary_net_bps": -24.002310613217183,
+    "stress_net_bps": -34.002310613217176,
+    "profit_factor_dimensionless": 0.44775905743886285,
+    "positive_blocks": 0,
+    "max_drawdown_percent": 57.63453728069229,
+    "bootstrap_99pct_lower_bound_daily_nav_return_bps": -9.920885937459948,
+    "live_loop_parity": "PASS",
+    "signal_parity_percent": 100,
+    "execution_parity_percent": 100,
+    "accounting_parity_percent": 100,
+    "shadow_runtime_status": "ARCHIVED_NOT_AUTHORIZED_AFTER_DEVELOPMENT_FAILURE",
+    "warmup_authorized": false,
+    "prospective_economic_authorized": false,
+    "warmup_sessions_valid": 0,
+    "prospective_economic_sessions": 0,
+    "prospective_completed_trades": 0,
+    "prospective_unique_issuers": 0,
+    "runtime_host": "nse-vps",
+    "shadow_timer_enabled": "DISABLED",
+    "shadow_service_active": "INACTIVE",
+    "preflight_timer_enabled": "DISABLED",
+    "preflight_service_active": "INACTIVE"
+  },
+  "no_longer_required": {
+    "full_corpus_crash_injection": "NOT_REQUIRED_AFTER_DEVELOPMENT_FAILURE",
+    "first_real_warmup_polling_causality": "NOT_REQUIRED_AFTER_DEVELOPMENT_FAILURE",
+    "paper_release": "NOT_REQUIRED_AFTER_DEVELOPMENT_FAILURE"
+  },
+  "engine": {
+    "engine_v2_complete": true,
+    "edge_proven": false,
+    "paper_auto_ready": false,
+    "auto_entry_hard_blocked": true,
+    "real_order_path_disabled": true,
+    "production_mode": "OBSERVE",
+    "meta_selector_state": "NOT_APPLICABLE_NO_APPROVED_STRATEGY",
+    "production_non_interference": "PASS"
+  },
+  "sealed": {
+    "legacy_v2_sealed_holdout": "RETAIN_LOCKED",
+    "sealed_unseal_count": 0,
+    "sealed_economic_content_accessed": false,
+    "confirmation": "INTENTIONALLY_NOT_CONSUMED"
+  },
+  "commits": {
+    "reference_arbitration_commit": "32a9aa4d2cce0246307f63c17b657306608724c9",
+    "live_parity_repair_commits": [
+      "dd83bb0150b1edd4138790e9f7b68cc74e480b1b",
+      "b693685624caba7dbbb770f47a18b3bc241e63b7"
+    ],
+    "s2_recertification_commit": "37400bfee6999638cdc9146d8518e725b7a2dada",
+    "prior_final_commit": "249b705ddf68bf38caf0b1757a283abe8a098cc4",
+    "final_closure_tag": "route-b-canonical-closed-no-edge-v1",
+    "final_closure_commit_resolution": "git rev-parse route-b-canonical-closed-no-edge-v1^{commit}"
+  },
+  "evidence": {
+    "deactivation": "reports/v4-route-b-s2-deactivation-evidence.json",
+    "arbitration": "reports/v4-s2-reference-arbitration.md",
+    "full_parity": "reports/v4-s2-full-parity-after-reference-resolution.md",
+    "s2_recertification": "reports/v4-s2-development-recertification-after-reference-fix.md",
+    "prior_manifest": "artifacts/route_b_forensic_repair_/final_manifest_v2.json",
+    "terminal_manifest": "reports/v4-route-b-final-canonical-manifest.json",
+    "post_commit_receipt": "C:/NSE2-CP5/artifacts/route_b_final_closure/final_manifest.json"
+  },
+  "exact_next_action": "STOP_ROUTE_B_RESEARCH_AND_REQUIRE_A_NEW_EXPLICIT_RESEARCH_ARCHITECTURE_DECISION_BEFORE_ANY_FURTHER_ALPHA_WORK"
+}

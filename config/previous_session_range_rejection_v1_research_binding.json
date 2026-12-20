@@ -1,0 +1,46 @@
+{
+  "binding_id": "PREVIOUS_SESSION_RANGE_REJECTION_V1_RESEARCH_BINDING",
+  "status": "NON_ECONOMIC_BINDING_CREATED_PENDING_AUTHORITY_COMPLETION",
+  "strategy_id": "PREVIOUS_SESSION_RANGE_REJECTION_V1",
+  "timezone": "Asia/Kolkata",
+  "risk_contract": {
+    "planned_loss_fraction_of_decision_nav_max": 0.001,
+    "entry_notional_fraction_of_decision_nav_max": 0.10,
+    "aggregate_absolute_marked_notional_fraction_of_current_nav_max": 0.30,
+    "maximum_concurrent_positions": 3,
+    "daily_stress_loss_fraction_of_session_start_nav_max": 0.003,
+    "cp3_remains_final_authority": true,
+    "stricter_existing_cp3_controls_preempt": true,
+    "no_borrowing": true,
+    "no_overnight_positions": true
+  },
+  "session_exit_contract": {
+    "fixed_strategy_force_flat_time_ist": "15:00",
+    "effective_deadline": "min(strategy_force_flat, earlier_cp3_deadline, earlier_calendar_deadline)",
+    "later_deadline_forbidden": true
+  },
+  "bound_existing_implementation_paths": {
+    "session": "nse_v2/cp5_session_v2.py",
+    "calendar": "nse_v2/calendar.py",
+    "stale_data": "nse_v2/freshness.py",
+    "market_events": "nse_v2/market.py",
+    "paper_executor": "nse_v2/paper.py",
+    "accounting": "nse_v2/db.py",
+    "existing_cp3_documentation": "docs/FINAL_V2_ARCHITECTURE_AUDIT.md",
+    "existing_controls_reference": "nse_v2/v4_route_b_controls.py"
+  },
+  "authority_completion": {
+    "exact_cp3_research_configuration": "NOT_FOUND",
+    "effective_historical_tick_schedule": "NOT_FOUND",
+    "historical_corporate_action_comparability": "NOT_FOUND",
+    "t1_open_first_trade_adapter": "NOT_FOUND",
+    "binding_can_authorize_preregistration": false
+  },
+  "safety": {
+    "economic_test_run": false,
+    "feasibility_audit_run": false,
+    "sealed_data_opened": false,
+    "production_modified": false,
+    "auto_entry_hard_blocked": true
+  }
+}

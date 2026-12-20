@@ -1,0 +1,15 @@
+[Unit]
+Description=NSE V5 daily immutable finalizer
+
+[Service]
+Type=oneshot
+User=nse
+WorkingDirectory=/root/nse-v5-release
+Environment=NSE_V5_ROOT=/var/lib/nse-v5
+Environment=NSE_V5_RELEASE_ID=v5-operational-repair-20261015-v4
+Environment=PYTHONPATH=/root/nse-v5-release
+ExecStart=/root/nse-engine-v2-release/.venv/bin/python -m nse_v5.cli finalize --root /var/lib/nse-v5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/nse-v5 /var/log/nse-v5 /run/nse-v5

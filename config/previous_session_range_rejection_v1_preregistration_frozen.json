@@ -1,0 +1,124 @@
+{
+  "alpha_rules_frozen": true,
+  "authority_bindings": {
+    "T04A": {
+      "path": "artifacts\\psrr_v1_master\\ingestion_ready\\t04a_tick_authority.json",
+      "sha256": "fd373909fe82ce9ed758e18c3d6c0d1db01b2b15648875628eedccb50fd77013"
+    },
+    "T04B": {
+      "path": "artifacts\\psrr_v1_master\\ingestion_ready\\t04b_corporate_actions.json",
+      "sha256": "df48bace3b4848a7fa6663c669b9517607345e45f735e009a280a200c566b916"
+    },
+    "T04C": {
+      "path": "artifacts\\psrr_v1_master\\ingestion_ready\\t04c_identity_authority.json",
+      "sha256": "77abff71686af021f648748daa723ea5e86fb8932eb5a014e7fb8b9b993ca952"
+    }
+  },
+  "cost": {
+    "double_charge": false,
+    "primary": "max(existing modeled all-in cost not embedded in fills, 0.002*entry_notional)",
+    "stress": "primary + 0.001*entry_notional"
+  },
+  "development_window": {
+    "from": "2021-10-08",
+    "to": "2026-07-09"
+  },
+  "execution": {
+    "entry_event": "designated_T_plus_1_raw_minute_open_event",
+    "entry_guard_before_fill": true,
+    "gap_through_stop": true,
+    "historical_replay": "reveal_only_OPEN_at_minute_start; withhold_HLCV_until_completion",
+    "live_event": "requires_authoritative_first_eligible_trade_or_open_event",
+    "maximum_entry_delay_minutes": 0,
+    "missing_event": "consume_attempt_and_fail_closed",
+    "no_completed_bar_backdating": true,
+    "same_minute_stop_first": true,
+    "signal_completion_is_T": true,
+    "stop": "one_effective_tick_beyond_rejection_extreme",
+    "stop_distance_fraction": {
+      "inclusive": true,
+      "max": 0.006,
+      "min": 0.004
+    },
+    "target": "exact_2R_strictly_inside_reference_range",
+    "timeout_minutes": 30,
+    "unknown_tick": "reject_reserved_attempt"
+  },
+  "metadata_policy": {
+    "corporate_action_source": "authoritative dated comparability metadata required; unknown => skip",
+    "effective_tick_source": "authoritative dated schedule required; absent => ineligible",
+    "identity_source": "dated stable security identity required",
+    "no_present_day_substitution": true
+  },
+  "portfolio": {
+    "attempts_per_issuer_session": 1,
+    "failed_slot_replacement": false,
+    "ordering": [
+      "completion_time",
+      "canonical_symbol_ascii"
+    ],
+    "reserved_slots_per_session": 3
+  },
+  "reference_range": {
+    "future_adjustment": "forbidden",
+    "high": "max qualified minute HIGH over 09:15-15:15",
+    "low": "min qualified minute LOW over 09:15-15:15",
+    "session": "immediately_previous_eligible_exchange_session",
+    "unknown_comparability": "skip"
+  },
+  "risk": {
+    "aggregate_marked_notional_fraction_nav_max": 0.3,
+    "cp3_final_authority": true,
+    "daily_stress_loss_fraction_session_start_nav_max": 0.003,
+    "entry_notional_fraction_nav_max": 0.1,
+    "max_concurrent_positions": 3,
+    "no_borrowing": true,
+    "no_overnight": true,
+    "planned_loss_fraction_nav_max": 0.001
+  },
+  "safety": {
+    "auto_entry_hard_blocked": "YES",
+    "economic_test_run": "NO",
+    "feasibility_audit_run": "NO",
+    "real_order_path_disabled": "YES",
+    "sealed_data_opened": "NO"
+  },
+  "session_contract": {
+    "calendar": "nse_v2/calendar.py",
+    "continuous_window": [
+      "09:15:00",
+      "15:15:00"
+    ],
+    "force_flat_deadline_ist": "15:00",
+    "raw_minute_labels": "start_labelled_[m,m+1)",
+    "required_raw_minutes": 360,
+    "special_sessions": "ineligible"
+  },
+  "signal": {
+    "buy": [
+      "L < O < H",
+      "l < L",
+      "L < C < H"
+    ],
+    "completed_5m_window": [
+      "09:45",
+      "14:00"
+    ],
+    "dual_boundary": "skip",
+    "first_unambiguous_candidate_only": true,
+    "sell": [
+      "L < O < H",
+      "h > H",
+      "L < C < H"
+    ],
+    "touch_equals_boundary": "no_breach"
+  },
+  "status": "PREREGISTERED_NON_ECONOMIC_GATE_PASSED",
+  "strategy_id": "PREVIOUS_SESSION_RANGE_REJECTION_V1",
+  "timezone": "Asia/Kolkata",
+  "universe": {
+    "identity_rule": "stable issuer/security identity; aliases cannot create a second issuer-day attempt",
+    "source": "config/cp5_universe_v1.json",
+    "universe_hash": "af271a5efef0f41ea157629553319635538871a884528f67e789d26c2640079b"
+  }
+}

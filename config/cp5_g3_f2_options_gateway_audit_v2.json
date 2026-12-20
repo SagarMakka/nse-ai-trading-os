@@ -1,0 +1,59 @@
+{
+  "schema_version": "cp5-g3-f2-options-gateway-audit-v2",
+  "prior_audit": {
+    "classification": "FAIL_DUE_TO_UNVERIFIED_SEMANTICS",
+    "corrected_interim_classification": "INCONCLUSIVE_NETWORK_BLOCKED",
+    "audit_hash": "ef5b513f91029bec4f5695e2e36e70a8a1af5d97c4ca9d3fcafdc73b24f5e8c1",
+    "audit_commit": "5e6e8c0a038fa7568a71a021ef7278c4b280943d"
+  },
+  "local_windows_gateway": {
+    "host": "VICTUS",
+    "root": "C:\\NSE2-CP5",
+    "repo": "C:\\NSE2-CP5\\repo",
+    "branch": "cp5-local-alpha-research",
+    "ssh_alias": "nse-vps",
+    "config_exists": true,
+    "key_exists": true,
+    "resolved_hostname": "192.0.2.10",
+    "resolved_port": 22,
+    "resolved_user": "root",
+    "resolved_identity_file": "C:/Users/KRISHNA/.ssh/nse_cp5_ed25519",
+    "dns_resolution": "DIRECT_IP_CONFIGURED_NO_DNS_RECORD",
+    "tcp_connectivity": "FAIL_TIMEOUT_OR_REFUSED",
+    "default_route_present": true,
+    "active_interface": "Wi-Fi",
+    "http_proxy": "DIRECT_ACCESS_NO_PROXY",
+    "vpn_driver_present": "ExpressVPN TUN Driver",
+    "vpn_adapter_active": false,
+    "known_hosts_evidence": {
+      "target": "192.0.2.10",
+      "entries": 3,
+      "live_revalidation": "NOT_POSSIBLE_TCP_BLOCKED",
+      "identity_blocker": "NO_MISMATCH_OBSERVED"
+    },
+    "firewall_modified": false,
+    "key_modified": false
+  },
+  "remote_execution": {
+    "ssh_batchmode_auth": "NOT_RUN_TCP_UNAVAILABLE",
+    "vps_health_checks": "NOT_RUN_TCP_UNAVAILABLE",
+    "dhan_profile_validation": "NOT_RUN_TCP_UNAVAILABLE",
+    "authenticated_rollingoption_probes_sent": 0,
+    "dhan_credentials_copied_to_windows": false,
+    "vps_production_source_modified": false,
+    "vps_runtime_modified": false,
+    "real_order_api_invoked": false
+  },
+  "research_boundary": {
+    "g3_f2_hypothesis_exists": false,
+    "g3_f2_model_exists": false,
+    "g3_f2_results_exist": false,
+    "post_cutoff_data_used": false,
+    "sealed_final_state": "SEALED_LOCKED",
+    "sealed_unseal_count": 0,
+    "sealed_economic_content_accessed": false,
+    "g3_f2_information_feasibility": "INCONCLUSIVE_NETWORK_BLOCKED",
+    "research_grade_information_classes": []
+  },
+  "audit_hash": "706298323a0e3f0456fdc1c06a5bfa06fd21d6a1fe911bd42272a8ad8b3d402e"
+}

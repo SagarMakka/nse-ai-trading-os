@@ -1,0 +1,10 @@
+# Reproducibility lock for runtime packages.
+# This repository verifies exact installed versions and installed-file RECORD
+# hashes with scripts/verify_release_manifest.py. Distribution archive hashes
+# are intentionally not guessed here; use pip-compile --generate-hashes in a
+# connected build environment to produce a platform-specific hash lock.
+python-dotenv==1.0.1
+requests==2.32.3
+fastapi==0.115.0
+uvicorn==0.30.6
+websocket-client==1.8.0

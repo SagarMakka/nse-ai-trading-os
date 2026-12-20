@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nse-engine-v2"
+version = "0.1.0"
+description = "NSE Engine V2: single-process local quant intelligence over read-only Dhan data with deterministic PAPER execution"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.31,<3", "websocket-client>=1.8,<2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+nse = "nse_v2.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["nse_v2*", "nse_v5*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "platform_neutral: safe to run on Windows without POSIX runtime imports",
+    "posix_runtime: requires production POSIX locking or IPC semantics",
+]

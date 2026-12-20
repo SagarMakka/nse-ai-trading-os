@@ -1,0 +1,246 @@
+{
+  "hypothesis_id": "CP5_G2_H1_SPARSE_RESIDUAL_SHOCK_ALPHA",
+  "hypothesis_version": "cp5-g2-residual-shock-hypothesis-v1",
+  "generation": 2,
+  "g1_status": "TERMINATED_NO_ROBUST_EDGE",
+  "g2_hypothesis_identity": {
+    "scientific_statement": "Short-horizon stock-specific returns may contain conditional information after unusually large idiosyncratic residual-state transitions, even when dense every-bar forecasting has insufficient robustness.",
+    "prediction_sampling": "event-driven sparse observations only; no dense every-5-minute prediction requirement",
+    "prediction_target": "30-minute and 60-minute forward residual returns",
+    "temporal_structure": "detect a residual shock, then estimate continuation or mean-reversion over the frozen horizons",
+    "state_representation": "point-in-time common-factor residual, robust trailing residual standardization, and compact event context",
+    "economic_trade_frequency": "one deduplicated event per symbol per episode, with at most one active evaluation per symbol and horizon",
+    "materially_new_relative_to_g1": true
+  },
+  "data_boundary": {
+    "allowed_source": "C:\\NSE2-CP5\\data\\processed\\cp5_20_v1\\parquet",
+    "foundation_reference": "C:\\NSE2-CP5\\data\\processed\\cp5_research_foundation_v1",
+    "pre_cutoff_start": "2021-10-08",
+    "pre_cutoff_end": "2026-07-09",
+    "development_max_timestamp": "2026-07-09T15:15:00+05:30",
+    "universe_size": 20,
+    "universe_hash": "af271a5efef0f41ea157629553319635538871a884528f67e789d26c2640079b",
+    "pre_cutoff_corpus_hash": "24922f42d5da940e5bed3e227cbafa9f35b64f035a9dc49c13044c9aa13fa61f",
+    "raw_session": "09:15..15:14",
+    "canonical_session": "09:16..15:15",
+    "cas_auction": "excluded",
+    "post_cutoff_data_allowed": false,
+    "sealed_economic_content_allowed": false
+  },
+  "common_factor": {
+    "formula": "At each completed canonical 5-minute timestamp T, common_return_T is the cross-sectional median of eligible symbol log returns from the immediately preceding completed canonical bar to T across the frozen 20-stock universe.",
+    "min_symbols": 15,
+    "eligibility": "symbol return and completed canonical bar are finite, non-quarantined, in-session, and present at T and T-5m",
+    "missing_symbol_handling": "use the median of available eligible symbols only when count is at least 15; otherwise common factor, residual, event, and target eligibility are null",
+    "weights": "equal symbol weight inside the median; no fitted or performance-optimized weights",
+    "point_in_time": "only contemporaneously completed bars at T; no future or post-cutoff data"
+  },
+  "residual_model": {
+    "version": "rolling_ols_intercept_beta_v1",
+    "formula": "r_stock,u = alpha_i,T + beta_i,T * r_common,u + residual_i,u",
+    "estimation": "ordinary least squares with intercept",
+    "lookback_observations": 240,
+    "minimum_observations": 120,
+    "observation_scope": "prior completed canonical 5-minute return pairs for the same symbol, restricted to complete in-session observations and excluding the current timestamp T",
+    "session_boundary": "history may span prior sessions but never includes an incomplete current session or any future observation",
+    "beta_policy": "no clipping, shrinkage, alternate beta model, or performance-based selection",
+    "current_residual": "current stock log return minus fitted intercept and fitted trailing beta times current common log return"
+  },
+  "residual_standardization": {
+    "lookback_residuals": 240,
+    "minimum_residuals": 120,
+    "location": "trailing median of prior completed residuals, excluding current T",
+    "scale": "max(1.4826 * median(abs(residual - trailing_median)), 0.0001)",
+    "residual_z": "(current_residual - trailing_median) / robust_scale",
+    "null_policy": "no z-score or event when minimum history or finite-history requirements fail",
+    "session_boundary": "prior-session residual history is allowed; current incomplete session is excluded"
+  },
+  "event_definition": {
+    "primary_rule": "emit an event only on a new crossing into abs(residual_z) >= 3.0 from the immediately preceding eligible observation below 3.0",
+    "threshold": 3.0,
+    "threshold_basis": "fixed robust-z extremeness rule selected for statistical rarity before any economic result; no threshold grid or profitability selection",
+    "direction": "sign of residual_z at the crossing; sign is a feature/state, not a symbol identity",
+    "missing_policy": "no event",
+    "event_frequency_estimation": "not computed during preregistration"
+  },
+  "event_deduplication": {
+    "rule": "one primary event per symbol per residual-shock episode; after a trigger, suppress further events for that symbol for 60 minutes and until the next eligible residual_z observation is below 3.0",
+    "episode_refractory_minutes": 60,
+    "same_timestamp": "at most one event per symbol and timestamp",
+    "trade_overlap": "at most one active event/trade per symbol per horizon until that horizon expires",
+    "repeated_shock_bars": "not independent events"
+  },
+  "targets": {
+    "primary_horizons_minutes": [30, 60],
+    "entry_timestamp": "decision after completed canonical bar at T",
+    "exit_timestamp": "canonical close at T plus the horizon, with every intervening canonical bar present and the endpoint no later than 15:15",
+    "residual_forward_return": "stock log return from T to T+H minus event-time fitted beta times the cumulative common-factor log return from T to T+H",
+    "raw_forward_return": "retained only as a diagnostic, never as the primary G2 target or selection objective",
+    "session_policy": "no target crosses 15:15, no CAS bar, no quarantined or missing interval, and no post-cutoff timestamp"
+  },
+  "features": {
+    "count": 30,
+    "explicit_symbol_id_feature": false,
+    "point_in_time_requirement": "every feature uses only completed data at or before event timestamp T; event-time residual statistics exclude current target interval",
+    "names": [
+      "residual",
+      "residual_z",
+      "residual_abs_z",
+      "residual_sign",
+      "residual_z_change_1",
+      "residual_z_change_3",
+      "residual_cum_3",
+      "residual_cum_12",
+      "residual_rolling_median_60",
+      "residual_rolling_scale_60",
+      "common_return_1",
+      "common_return_3",
+      "common_return_12",
+      "common_realized_vol_12",
+      "common_breadth_positive",
+      "common_cross_section_dispersion",
+      "stock_realized_vol_12",
+      "stock_realized_vol_60",
+      "range_expansion_12_vs_60",
+      "volume_surprise_12",
+      "relative_volume_60",
+      "price_volume_interaction",
+      "minutes_since_open",
+      "session_bar_fraction",
+      "event_number_within_session",
+      "stock_return_3_pre_event",
+      "stock_return_12_pre_event",
+      "residual_persistence_12",
+      "residual_cross_section_rank",
+      "residual_extremeness_percentile"
+    ],
+    "families": {
+      "residual_shock_state": ["residual", "residual_z", "residual_abs_z", "residual_sign", "residual_z_change_1", "residual_z_change_3", "residual_cum_3", "residual_cum_12", "residual_rolling_median_60", "residual_rolling_scale_60"],
+      "common_market_state": ["common_return_1", "common_return_3", "common_return_12", "common_realized_vol_12", "common_breadth_positive", "common_cross_section_dispersion"],
+      "stock_volatility_state": ["stock_realized_vol_12", "stock_realized_vol_60", "range_expansion_12_vs_60"],
+      "liquidity_participation_state": ["volume_surprise_12", "relative_volume_60", "price_volume_interaction"],
+      "temporal_context": ["minutes_since_open", "session_bar_fraction", "event_number_within_session"],
+      "pre_event_path": ["stock_return_3_pre_event", "stock_return_12_pre_event", "residual_persistence_12"],
+      "cross_sectional_context": ["residual_cross_section_rank", "residual_extremeness_percentile"]
+    }
+  },
+  "symbol_identity_policy": {
+    "explicit_symbol_id_feature": false,
+    "symbol_allowed_for_grouping_and_normalization": true,
+    "symbol_categorical_model_input": false
+  },
+  "nested_walk_forward": {
+    "outer_fold_source": "reports/cp5-walk-forward-folds.json",
+    "outer_fold_count": 7,
+    "outer_use": "unbiased G2 performance estimation only; outer outcomes cannot alter the specification",
+    "inner_fold_count": 3,
+    "inner_policy": "for each outer training interval, sort distinct session dates, use an expanding chronological construction with a 50 percent initial training fraction and three consecutive validation blocks from the remaining dates",
+    "inner_purpose": "select only among predeclared LightGBM configurations and the predeclared abstention edge-threshold grid",
+    "purge": "remove training rows whose target information interval reaches an inner or outer validation start",
+    "embargo_minutes": 60,
+    "random_split": false,
+    "precommitted": true,
+    "adaptive_reuse_disclosure": "the same pre-cutoff history was exposed during G1; G2 outer results are not virgin historical evidence"
+  },
+  "models": {
+    "families": ["ridge_regression", "lightgbm_cpu"],
+    "ridge": {
+      "target": "continuous residual forward return",
+      "alpha": 1.0,
+      "standardize": true,
+      "intercept": true
+    },
+    "lightgbm": {
+      "inner_config_selection_only": true,
+      "configs": [
+        {"config_id": "g2_lgbm_compact_a", "n_estimators": 120, "learning_rate": 0.05, "num_leaves": 15, "max_depth": 5, "min_child_samples": 100, "reg_lambda": 1.0},
+        {"config_id": "g2_lgbm_compact_b", "n_estimators": 160, "learning_rate": 0.03, "num_leaves": 31, "max_depth": 7, "min_child_samples": 200, "reg_lambda": 5.0}
+      ],
+      "device": "cpu",
+      "deterministic": true
+    },
+    "competition": "two model families only; no XGBoost, CatBoost, neural network, transformer, or ensemble"
+  },
+  "experiment_budget": {
+    "max_g2_model_specifications": 4,
+    "max_g2_policy_specifications": 1,
+    "model_specification_definition": "two predeclared target horizons times two predeclared model families",
+    "event_definitions": 1,
+    "policy_edge_threshold_grid_bps": [5.0, 10.0, 15.0],
+    "policy_threshold_selection": "inner folds only; maximize inner 20 bps net expectancy, then profit factor, then lower drawdown, then lower threshold",
+    "unlimited_iteration": false,
+    "post_failure_expansion": false
+  },
+  "economic_policy": {
+    "actions": ["LONG", "SHORT", "NO_TRADE"],
+    "primary_effective_cost_bps": 20.0,
+    "robustness_effective_cost_bps": 30.0,
+    "cost_semantics": "frozen CP3 deterministic charges plus frozen slippage, additive and charged once per round trip",
+    "edge_threshold_selection": "inner folds only; outer results cannot modify it",
+    "notional": "equal notional per trade; sizing and execution risk remain out of scope"
+  },
+  "overlap_policy": {
+    "per_symbol_per_horizon": "at most one active trade until its evaluation horizon expires",
+    "same_episode": "deduplicated event stream, no repeated full-notional signals"
+  },
+  "advancement_criteria": {
+    "aggregate_net_expectancy_20_bps_min": 5.0,
+    "aggregate_net_expectancy_30_bps_min": 0.0,
+    "profit_factor_min": 1.15,
+    "economic_trade_count_min": 300,
+    "positive_outer_folds_min": 5,
+    "top_symbol_positive_contribution_max": 0.35,
+    "top_three_symbol_positive_contribution_max": 0.55,
+    "symbol_pnl_hhi_absolute_max": 0.25,
+    "effective_symbol_count_absolute_min": 4.0,
+    "best_month_positive_contribution_max": 0.35,
+    "long_trade_share_min": 0.20,
+    "short_trade_share_min": 0.20,
+    "long_net_expectancy_20_bps_min": 0.0,
+    "short_net_expectancy_20_bps_min": 0.0,
+    "max_drawdown_bps_max": 5000.0,
+    "session_block_definition": "non-overlapping chronological blocks of 20 trading sessions in outer OOF order",
+    "positive_session_block_fraction_min": 0.60,
+    "median_session_block_net_expectancy_bps_min": 0.0,
+    "best_month_definition": "largest positive net-P&L month divided by total positive monthly net P&L",
+    "all_gates_required": true,
+    "sealed_holdout_for_gate": false,
+    "paper_auto_authorized": false
+  },
+  "failure_policy": {
+    "if_any_gate_fails": "G2_HYPOTHESIS_STATUS=TERMINATED_NO_ROBUST_EDGE",
+    "prohibitions_after_failure": ["do not open sealed holdout", "do not lower cost", "do not remove losing stocks", "do not change event threshold", "do not run unlimited new models"]
+  },
+  "success_policy": {
+    "if_all_outer_gates_pass": "G2_PROVISIONAL_CHAMPION",
+    "edge_proven": false,
+    "required_next_freeze": "CP5_G2_MODEL_POLICY_FREEZE",
+    "required_freeze_contents": ["feature implementation", "residual model", "event definition", "final model", "hyperparameters", "training process", "abstention policy", "costs", "overlap policy", "evaluation code", "success criteria"]
+  },
+  "adaptive_reuse_disclosure": {
+    "g2_pre_cutoff_data_prior_research_exposure": "YES",
+    "reason": "pre-cutoff market history was used during G1 research",
+    "mitigations": ["materially new hypothesis", "preregistration", "nested walk-forward", "fixed experiment budget", "sealed holdout untouched", "no post-hoc model-family expansion"]
+  },
+  "sealed_firewall": {
+    "sealed_final_state_required": "SEALED_LOCKED",
+    "sealed_unseal_count_required": 0,
+    "sealed_economic_content_accessed": false,
+    "unseal_authority": false
+  },
+  "production": {
+    "modify_production": false,
+    "production_cas_aware": "NO",
+    "cas_session_support_required_before_paper_auto": true
+  },
+  "pre_registration_only": true,
+  "results_observed_before_preregistration": false,
+  "prohibitions": [
+    "do not train models in the preregistration task",
+    "do not calculate new model performance or trading P&L",
+    "do not optimize thresholds",
+    "do not inspect sealed economic content",
+    "do not unseal the holdout",
+    "do not modify production"
+  ]
+}

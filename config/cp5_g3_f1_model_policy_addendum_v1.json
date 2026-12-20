@@ -1,0 +1,254 @@
+{
+  "schema_version": "cp5-g3-f1-model-policy-addendum-v1",
+  "scope": "pre_result_model_policy_semantics_only",
+  "original_g3_f1_hypothesis_hash": "b1a2c334c599c700f2031d07bc8646846d01e0415140bb77b0d4880b975c43da",
+  "g3_f1_effective_hypothesis_hash": "c9d8caf2a9b7b16910515cd086b8d0869d0e21cd913d5b6c9f256ca2b4a7115f",
+  "g3_f1_feature_semantics_addendum_hash": "f1015f0e472168ec8fc5d2bc4cd751f4ef0fc1031650954507b2ec938933cb8e",
+  "g3_f1_feature_dataset_hash": "fc072f1c063b04751389b3b42c508865dcc4dc427e1ce401eb5ea3de0a855b71",
+  "g3_f1_advancement_criteria_hash": "424f40cc9b82245ba0702f1b2ef7ab44458fcf4f309bf8a4c2469f551b37c3a3",
+  "hypothesis_materially_changed": false,
+  "numeric_gates_changed": false,
+  "feature_count": 16,
+  "feature_names": [
+    "STOCK_RET_5M",
+    "STOCK_RV_30M",
+    "STOCK_REL_VOLUME_TOD_Z20",
+    "STOCK_EXCESS_RET_30M",
+    "NIFTY_RET_5M",
+    "NIFTY_RET_30M",
+    "NIFTY_RET_60M",
+    "NIFTY_RV_30M",
+    "NIFTY_RV_60M",
+    "VIX_LOG_LEVEL",
+    "VIX_CHANGE_5M",
+    "VIX_CHANGE_30M",
+    "VIX_LEVEL_TOD_Z20",
+    "VIX_CHANGE_TOD_Z20",
+    "EXCESS_RET30_X_VIX_LEVEL_Z",
+    "STOCK_RV30_X_ABS_VIX_SHOCK_Z"
+  ],
+  "model_specifications": [
+    {
+      "spec_id": "ridge_regression_30m",
+      "model_family": "Ridge regression",
+      "target": "target_30m_raw_return",
+      "horizon_minutes": 30,
+      "feature_count": 16,
+      "candidate_ids": ["RIDGE_A100", "RIDGE_A1000", "RIDGE_A10000"]
+    },
+    {
+      "spec_id": "ridge_regression_60m",
+      "model_family": "Ridge regression",
+      "target": "target_60m_raw_return",
+      "horizon_minutes": 60,
+      "feature_count": 16,
+      "candidate_ids": ["RIDGE_A100", "RIDGE_A1000", "RIDGE_A10000"]
+    },
+    {
+      "spec_id": "lightgbm_regression_30m",
+      "model_family": "LightGBM regression",
+      "target": "target_30m_raw_return",
+      "horizon_minutes": 30,
+      "feature_count": 16,
+      "candidate_ids": ["LGBM_A", "LGBM_B", "LGBM_C"]
+    },
+    {
+      "spec_id": "lightgbm_regression_60m",
+      "model_family": "LightGBM regression",
+      "target": "target_60m_raw_return",
+      "horizon_minutes": 60,
+      "feature_count": 16,
+      "candidate_ids": ["LGBM_A", "LGBM_B", "LGBM_C"]
+    }
+  ],
+  "ridge": {
+    "preprocessing": {
+      "type": "StandardScaler",
+      "with_mean": true,
+      "with_std": true,
+      "fit_scope": "each training partition only",
+      "validation_transform_only": true
+    },
+    "model": {
+      "fit_intercept": true,
+      "solver": "auto",
+      "sample_weights": false,
+      "target_scaling": false,
+      "target_normalization": false
+    },
+    "candidate_order": ["RIDGE_A100", "RIDGE_A1000", "RIDGE_A10000"],
+    "candidates": {
+      "RIDGE_A100": {"alpha": 100.0},
+      "RIDGE_A1000": {"alpha": 1000.0},
+      "RIDGE_A10000": {"alpha": 10000.0}
+    }
+  },
+  "lightgbm": {
+    "common_parameters": {
+      "boosting_type": "gbdt",
+      "objective": "regression",
+      "verbosity": -1,
+      "subsample": 1.0,
+      "subsample_freq": 0,
+      "colsample_bytree": 1.0,
+      "max_bin": 255,
+      "n_jobs": 4,
+      "deterministic": true,
+      "force_col_wise": true,
+      "early_stopping": false,
+      "validation_assisted_tree_count_selection": false,
+      "sample_weights": false,
+      "target_transformation": false
+    },
+    "candidate_order": ["LGBM_A", "LGBM_B", "LGBM_C"],
+    "candidates": {
+      "LGBM_A": {
+        "n_estimators": 300,
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "max_depth": 5,
+        "min_child_samples": 1000,
+        "min_split_gain": 0.0,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0
+      },
+      "LGBM_B": {
+        "n_estimators": 400,
+        "learning_rate": 0.03,
+        "num_leaves": 31,
+        "max_depth": 6,
+        "min_child_samples": 500,
+        "min_split_gain": 0.0,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0
+      },
+      "LGBM_C": {
+        "n_estimators": 500,
+        "learning_rate": 0.02,
+        "num_leaves": 31,
+        "max_depth": 6,
+        "min_child_samples": 1000,
+        "min_split_gain": 0.0,
+        "reg_alpha": 1.0,
+        "reg_lambda": 10.0
+      }
+    }
+  },
+  "random_seed_policy": {
+    "global_random_seed": 20261011,
+    "lightgbm_random_state": 20261011,
+    "lightgbm_bagging_seed": 20261011,
+    "lightgbm_feature_fraction_seed": 20261011,
+    "lightgbm_data_random_seed": 20261011,
+    "ridge_determinism": "deterministic under frozen solver and data ordering",
+    "shuffle_training_rows": false,
+    "canonical_training_row_order": ["timestamp ascending", "symbol ascending"]
+  },
+  "policy": {
+    "policy_id": "SYMMETRIC_PREDICTED_RETURN_THRESHOLD_V1",
+    "policy_specification_count": 1,
+    "threshold_candidates_bps": [0, 5, 10, 20, 30],
+    "threshold_candidates_decimal": [0.0, 0.0005, 0.001, 0.002, 0.003],
+    "action_rule": {
+      "positive_threshold": "prediction >= +tau => LONG",
+      "negative_threshold": "prediction <= -tau => SHORT",
+      "zero_threshold_positive": "prediction > 0 => LONG",
+      "zero_threshold_negative": "prediction < 0 => SHORT",
+      "zero_threshold_exact_zero": "prediction == 0 => ABSTAIN"
+    },
+    "forbidden_variants": [
+      "asymmetric thresholds",
+      "ranking",
+      "top-N",
+      "cross-sectional percentile",
+      "probability conversion",
+      "volatility scaling",
+      "symbol-specific threshold"
+    ],
+    "economic_execution": {
+      "equal_normalized_notional": true,
+      "one_active_trade_per_symbol_per_horizon": true,
+      "active_signal_suppressed": true,
+      "opposite_signal_suppressed": true,
+      "no_flip": true,
+      "no_pyramiding": true,
+      "symbol_specific_sizing": false,
+      "policy_evaluation_independent_by_specification": true,
+      "cross_horizon_portfolio_combination": false
+    }
+  },
+  "inner_selection": {
+    "validation_folds": 3,
+    "cost_basis_bps": 20,
+    "minimum_trades_per_fold": 10,
+    "minimum_total_trades": 60,
+    "candidate_grid": "model hyperparameter candidate x one of five policy thresholds",
+    "admissibility": "all three folds have at least 10 economic trades and pooled total is at least 60",
+    "lexicographic_order": [
+      "maximize median of three fold NET20 expectancies (S1)",
+      "maximize minimum of three fold NET20 expectancies (S2)",
+      "maximize pooled NET20 expectancy (S3)",
+      "maximize total economic trades (S4)",
+      "choose lower fixed candidate order"
+    ],
+    "full_precision": true,
+    "rmse_override": false,
+    "correlation_override": false,
+    "net30_override": false
+  },
+  "no_admissible_candidate": {
+    "inner_selection_status": "NO_ADMISSIBLE_CANDIDATE",
+    "outer_model_fit": "SKIPPED",
+    "outer_economic_trades": 0,
+    "positive_fold": false,
+    "relax_minimum_trades": false,
+    "least_bad_fallback": false
+  },
+  "budgets": {
+    "model_specifications_max": 4,
+    "policy_specifications_max": 1,
+    "model_hyperparameter_candidates_per_family": 3,
+    "policy_parameter_values": 5,
+    "policy_parameter_values_are_separate_from_policy_specifications": true
+  },
+  "final_winner_rule": {
+    "eligible_only_if_all_gates_pass": true,
+    "lexicographic_order": [
+      "maximize NET20 expectancy",
+      "maximize NET30 expectancy",
+      "maximize positive outer folds",
+      "minimize TOP1 symbol concentration",
+      "minimize MAX_DRAWDOWN_20_BPS",
+      "fixed specification order"
+    ],
+    "fixed_specification_order": [
+      "ridge_regression_30m",
+      "ridge_regression_60m",
+      "lightgbm_regression_30m",
+      "lightgbm_regression_60m"
+    ],
+    "zero_passing_candidates": "no champion",
+    "multiple_passing_candidates": "apply lexicographic rule only"
+  },
+  "preservation": {
+    "primary_horizons_minutes": [30, 60],
+    "primary_cost_bps": 20,
+    "robustness_cost_bps": 30,
+    "nested_outer_folds": 7,
+    "inner_folds_per_outer": 3,
+    "purge_embargo_minutes": 60,
+    "advancement_criteria_unchanged": true,
+    "targets_unchanged": true,
+    "features_unchanged": true,
+    "sealed_holdout_opened": false,
+    "real_results_generated": false,
+    "real_model_fitted": false,
+    "post_cutoff_data_used": false
+  },
+  "synthetic_test_scope": {
+    "real_data_loaded": false,
+    "real_targets_loaded": false,
+    "real_model_fit": false,
+    "economic_results_generated": false
+  }
+}

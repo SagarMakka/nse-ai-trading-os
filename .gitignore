@@ -1,0 +1,51 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.runtime/
+.coverage
+v5-state/
+
+# Independent V5 backup evidence is preserved outside Git and verified by its
+# append-only audit log; it must not be committed into the source repository.
+v5-independent-backups/
+
+# Generated full-replay preparation cache; parity evidence is retained in the
+# compact summary and manifest, not this multi-hundred-megabyte intermediate.
+artifacts/v4_s2_full_replay/prepared_corpus.pkl
+artifacts/v4_s2_full_replay/prepared_corpus_causal_startlabel.pkl
+artifacts/v4_s2_full_replay/live_loop_daily_nav.json
+# Public NSE page snapshots are preserved locally as acquisition evidence but
+# are excluded from commits because embedded third-party telemetry strings are
+# not project artifacts or credentials.
+artifacts/previous_session_range_rejection_v1_authority_acquisition_20261013/raw_source_pages/
+
+# Public source backup exclusions
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+*.pfx
+local.properties
+.gradle/
+.kotlin/
+.idea/
+.dart_tool/
+node_modules/
+build/
+dist/
+/data/
+/logs/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.sqlite*
+*.db
+venv/
+.venv*/

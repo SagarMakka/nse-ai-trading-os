@@ -1,0 +1,18 @@
+[Unit]
+Description=NSE V5 read-only pre-market readiness probe
+After=network-online.target nse-v5-master.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=nse
+WorkingDirectory=/root/nse-v5-release
+Environment=NSE_V5_ROOT=/var/lib/nse-v5
+Environment=NSE_V5_RELEASE_ID=v5-operational-repair-20261015-v4
+Environment=PYTHONPATH=/root/nse-v5-release
+Environment=PYTHONPATH=/root/nse-v5-release
+ExecStart=/usr/bin/flock -n /run/nse-v5/premarket-readiness.lock /root/nse-engine-v2-release/.venv/bin/python /root/nse-v5-release/scripts/v5_premarket_readiness.py --root /var/lib/nse-v5 --repo /root/nse-v5-release
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/nse-v5 /run/nse-v5

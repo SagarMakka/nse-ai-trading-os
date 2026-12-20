@@ -1,0 +1,32 @@
+{
+  "schema_version": "nse-v3-e2-historical-universe-contract-v1",
+  "expert_id": "V3_E2_HIGH_RVOL_OPENING_CONTINUATION_V1",
+  "development_start": "2022-07-01",
+  "development_end": "2026-07-09",
+  "earliest_required_raw_start": "2022-04-05",
+  "parent_universe": {
+    "scope": "NSE ordinary cash equities",
+    "monthly_reconstitution": true,
+    "lookback_regular_sessions": 60,
+    "metric": "median daily traded value",
+    "parent_size": 300,
+    "e2_size": 200,
+    "point_in_time_membership": true,
+    "current_survivor_projection_forbidden": true
+  },
+  "intraday": {
+    "source_contract": "1-minute OHLCV",
+    "raw_timestamp": "start-labelled where applicable",
+    "canonical_availability": "completed interval only",
+    "required_window": "09:15 through 14:45",
+    "no_forward_fill": true,
+    "no_interpolation": true,
+    "no_synthetic_bars": true
+  },
+  "admission_states": ["PASS", "DATA_UNQUALIFIED", "INCONCLUSIVE"],
+  "economic_access": {
+    "blocked_until_pass": ["returns", "pnl", "profit_factor", "drawdown", "expectancy", "hit_rate"],
+    "allowed_before_pass": ["coverage", "counts", "missingness", "timestamps", "identity", "opportunity_counts_without_future_returns"]
+  },
+  "sealed": {"state": "SEALED_LOCKED", "unseal_count": 0, "economic_access": false}
+}

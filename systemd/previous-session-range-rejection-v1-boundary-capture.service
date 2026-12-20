@@ -1,0 +1,15 @@
+[Unit]
+Description=Read-only PSRR V1 Dhan boundary packet capture
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=nse
+WorkingDirectory=/root/nse-engine-v2-release
+EnvironmentFile=-/etc/nse-v2/dhan-auth.env
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/nse-v2-boundary-capture
+ExecStart=/root/nse-engine-v2-release/.venv/bin/python /root/nse-engine-v2-release/scripts/capture_dhan_boundary_observation.py --live --output /var/lib/nse-v2-boundary-capture
+ExecStartPost=/root/nse-engine-v2-release/.venv/bin/python /root/nse-engine-v2-release/scripts/process_dhan_boundary_observation.py --root /var/lib/nse-v2-boundary-capture

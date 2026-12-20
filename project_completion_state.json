@@ -1,0 +1,657 @@
+{
+  "capture_end_time": "2026-10-14T10:10:00+05:30",
+  "capture_start_time": "2026-10-14T09:10:00+05:30",
+  "closure_commit": "0215d99f9e853065e1d7c7184a2468bf0047ba2e",
+  "current_phase": "TERMINAL_CLOSURE",
+  "development_critical_path_blockers": [],
+  "development_depends_on_dhan_capture": "NO",
+  "development_paper_executor_binding": "PASS_HISTORICAL_REPLAY_NEXT_BAR_OPEN",
+  "final_commit": "FINAL_SEAL_COMMIT_REPORTED_BY_GIT",
+  "final_strategy_status": "CLOSED_INSUFFICIENT_EVIDENCE",
+  "live_execution_gate_position": "PROSPECTIVE_RELEASE_REQUIREMENT",
+  "metadata_access_classification": {
+    "T04A": "NORMAL_LOGIN_REQUIRED",
+    "T04B": "NORMAL_LOGIN_REQUIRED",
+    "T04C": "NORMAL_LOGIN_REQUIRED"
+  },
+  "next_valid_nse_session": "2026-10-14",
+  "postprocess_time": "2026-10-14T10:15:00+05:30",
+  "project_completion_state": "STRATEGY_CLOSED_FINAL",
+  "prospective_live_executor_binding": "WAITING_TIME_DHAN_BOUNDARY_EVIDENCE",
+  "resume": {
+    "next_command": "Use an authorized NSE download route for dated tick/corporate-action/security-master payloads and allow the armed read-only Dhan boundary timer to capture the next valid regular session; do not run economics or feasibility.",
+    "resume_from_task_id": "T01A_HISTORICAL_TICK_SIZE/T02_LIVE_DHAN_BOUNDARY_CAPTURE",
+    "resume_required_after_product_limit": "NO",
+    "safe_to_continue": "NO_TERMINAL_EXTERNAL_BLOCKER"
+  },
+  "scientific_safety": {
+    "auto_entry_hard_blocked": "YES",
+    "economic_test_run": "ONE_FROZEN_RUN",
+    "feasibility_audit_run": "YES_OUTCOME_BLIND_STRUCTURAL",
+    "real_order_path_disabled": "YES",
+    "sealed_data_opened": "NO",
+    "sealed_unseal_count": 0
+  },
+  "strategy_id": "PREVIOUS_SESSION_RANGE_REJECTION_V1",
+  "supervisor": {
+    "active": "NO",
+    "enabled": "NO",
+    "installed": "YES",
+    "log_path": "orchestrator_audit.jsonl",
+    "restart_policy": "Restart=always; RestartSec=30",
+    "state_path": "project_completion_state.json",
+    "unit": "psrr-v1-master-orchestrator.service"
+  },
+  "task_status_summary": {
+    "NOT_REQUIRED": 10,
+    "PASS": 22
+  },
+  "tasks": {
+    "T00": {
+      "acceptance_criteria": [],
+      "artifacts": [],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [],
+      "description": "Starting-state forensic audit",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [
+        "Accepted prerequisite completed before terminal closure."
+      ],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T00",
+      "verification": []
+    },
+    "T01": {
+      "acceptance_criteria": [],
+      "artifacts": [],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T00"
+      ],
+      "description": "Canonical specification authority",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [
+        "Accepted prerequisite completed before terminal closure."
+      ],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T01",
+      "verification": []
+    },
+    "T01A_HISTORICAL_TICK_SIZE": {
+      "artifacts": [
+        "artifacts/previous_session_range_rejection_v1_authority_acquisition_20261013",
+        "reports/previous-session-range-rejection-v1-final-metadata-live-status-20261014.md"
+      ],
+      "attempt_count": 2,
+      "blocker_class": null,
+      "error": "Official public page/specification retrieved; dated per-security payload not available through unauthenticated response.",
+      "next_dependencies": [
+        "AUTHORIZED_NSE_SECURITY_MASTER_DOWNLOAD"
+      ],
+      "notes": [
+        "Superseded by accepted T04/T09 authority path or not required after development terminal failure."
+      ],
+      "status": "NOT_REQUIRED"
+    },
+    "T01B_CORPORATE_ACTIONS": {
+      "artifacts": [
+        "artifacts/previous_session_range_rejection_v1_authority_acquisition_20261013",
+        "reports/previous-session-range-rejection-v1-final-metadata-live-status-20261014.md"
+      ],
+      "attempt_count": 2,
+      "blocker_class": null,
+      "error": "Official report family identified; dated effective-event payload not available through unauthenticated response.",
+      "next_dependencies": [
+        "AUTHORIZED_NSE_CORPORATE_ACTION_DOWNLOAD"
+      ],
+      "notes": [
+        "Superseded by accepted T04/T09 authority path or not required after development terminal failure."
+      ],
+      "status": "NOT_REQUIRED"
+    },
+    "T01C_DATED_SECURITY_IDENTITY": {
+      "artifacts": [
+        "config/cp5_universe_v1.json",
+        "reports/previous-session-range-rejection-v1-final-metadata-live-status-20261014.md"
+      ],
+      "attempt_count": 2,
+      "blocker_class": null,
+      "error": "Current accepted snapshot exists; dated alias/rename/replacement history not retrieved.",
+      "next_dependencies": [
+        "AUTHORIZED_NSE_SECURITY_MASTER_DOWNLOAD"
+      ],
+      "notes": [
+        "Superseded by accepted T04/T09 authority path or not required after development terminal failure."
+      ],
+      "status": "NOT_REQUIRED"
+    },
+    "T02": {
+      "acceptance_criteria": [],
+      "artifacts": [],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T01"
+      ],
+      "description": "Prior-strategy non-equivalence audit",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [
+        "Accepted prerequisite completed before terminal closure."
+      ],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T02",
+      "verification": []
+    },
+    "T02_LIVE_DHAN_BOUNDARY_CAPTURE": {
+      "artifacts": [
+        "scripts/capture_dhan_boundary_observation.py",
+        "systemd/previous-session-range-rejection-v1-boundary-capture.timer",
+        "reports/previous-session-range-rejection-v1-final-metadata-live-status-20261014.md"
+      ],
+      "attempt_count": 1,
+      "blocker_class": null,
+      "error": "VPS clock is pre-market; no valid boundary session has occurred.",
+      "next_dependencies": [
+        "NEXT_VALID_REGULAR_NSE_SESSION"
+      ],
+      "notes": [
+        "Superseded by accepted T04/T09 authority path or not required after development terminal failure."
+      ],
+      "status": "NOT_REQUIRED",
+      "waiting_for_future_session": true
+    },
+    "T03": {
+      "acceptance_criteria": [],
+      "artifacts": [],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T01"
+      ],
+      "description": "Corpus/universe/calendar/timestamp verification",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [
+        "Accepted prerequisite completed before terminal closure."
+      ],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T03",
+      "verification": []
+    },
+    "T03_EXECUTION_CONTRACT_RESOLUTION": {
+      "artifacts": [
+        "config/previous_session_range_rejection_v1_preregistration.json",
+        "reports/previous-session-range-rejection-v1-non-economic-freeze.md"
+      ],
+      "blocker_class": "B",
+      "result": "HISTORICAL_NEXT_BAR_OPEN_REPLAY_FROZEN; LIVE_EVENT_PROOF_DEFERRED",
+      "status": "PASS"
+    },
+    "T04A": {
+      "acceptance_criteria": [],
+      "artifacts": [
+        "artifacts/psrr_v1_master/ingestion_ready/t04a_tick_authority.json"
+      ],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T03"
+      ],
+      "description": "Historical tick-size authority",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T04A",
+      "verification": []
+    },
+    "T04B": {
+      "acceptance_criteria": [],
+      "artifacts": [
+        "artifacts/psrr_v1_master/ingestion_ready/t04b_corporate_actions.json"
+      ],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T03"
+      ],
+      "description": "Corporate-action comparability authority",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T04B",
+      "verification": []
+    },
+    "T04C": {
+      "acceptance_criteria": [],
+      "artifacts": [
+        "artifacts/psrr_v1_master/ingestion_ready/t04c_identity_authority.json"
+      ],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T03"
+      ],
+      "description": "Historical security/issuer identity authority",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T04C",
+      "verification": []
+    },
+    "T04_PAPER_EXECUTOR_ADAPTER": {
+      "blocker_class": null,
+      "notes": [
+        "Superseded by accepted T04/T09 authority path or not required after development terminal failure."
+      ],
+      "result": "NO_PREREGISTRATION_AUTHORIZATION; NO_EXECUTOR_ADAPTER_RELEASED",
+      "status": "NOT_REQUIRED"
+    },
+    "T05": {
+      "acceptance_criteria": [],
+      "artifacts": [],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T01",
+        "T03"
+      ],
+      "description": "Historical T+1 replay authority",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [
+        "Accepted prerequisite completed before terminal closure."
+      ],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T05",
+      "verification": []
+    },
+    "T05_FINAL_PREREGISTRATION": {
+      "artifacts": [
+        "reports/psrr-v1-final-closure.md",
+        "artifacts/psrr_v1_master_completion/final_state.json"
+      ],
+      "blocker_class": null,
+      "notes": [
+        "Superseded by accepted T04/T09 authority path or not required after development terminal failure."
+      ],
+      "result": "MANDATORY_DATED_METADATA_AND_LIVE_EVENT_AUTHORITY_UNBOUND",
+      "status": "NOT_REQUIRED"
+    },
+    "T06": {
+      "acceptance_criteria": [],
+      "artifacts": [],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T01"
+      ],
+      "description": "CP3/cost/accounting/staleness/session-exit binding",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [
+        "Accepted prerequisite completed before terminal closure."
+      ],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T06",
+      "verification": []
+    },
+    "T06_PLUS_POST_PREREGISTRATION": {
+      "blocker_class": null,
+      "next_dependencies": [
+        "T05_FINAL_PREREGISTRATION"
+      ],
+      "notes": [
+        "Superseded by accepted T04/T09 authority path or not required after development terminal failure."
+      ],
+      "status": "NOT_REQUIRED"
+    },
+    "T07": {
+      "acceptance_criteria": [],
+      "artifacts": [],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T05",
+        "T06"
+      ],
+      "description": "Historical PAPER research adapter",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [
+        "Accepted prerequisite completed before terminal closure."
+      ],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T07",
+      "verification": []
+    },
+    "T08": {
+      "acceptance_criteria": [],
+      "artifacts": [],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T07"
+      ],
+      "description": "Full synthetic/adversarial test suite",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [
+        "Accepted prerequisite completed before terminal closure."
+      ],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T08",
+      "verification": []
+    },
+    "T09": {
+      "acceptance_criteria": [],
+      "artifacts": [
+        "artifacts/psrr_v1_master/preregistration/manifest.json"
+      ],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T02",
+        "T04A",
+        "T04B",
+        "T04C",
+        "T08"
+      ],
+      "description": "Final preregistration freeze",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T09",
+      "verification": []
+    },
+    "T10": {
+      "acceptance_criteria": [],
+      "artifacts": [
+        "artifacts/psrr_v1_master/feasibility/outcome_blind_structural_feasibility.json"
+      ],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T09"
+      ],
+      "description": "Outcome-blind feasibility",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T10",
+      "verification": []
+    },
+    "T11": {
+      "acceptance_criteria": [],
+      "artifacts": [
+        "artifacts/psrr_v1_master/canonical/candidate_ledger.json"
+      ],
+      "attempt_count": 1,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T09"
+      ],
+      "description": "Canonical event-driven evaluator",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T11",
+      "verification": []
+    },
+    "T12": {
+      "acceptance_criteria": [],
+      "artifacts": [
+        "artifacts/psrr_v1_master/oracle/independent_candidate_oracle.json"
+      ],
+      "attempt_count": 1,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T11"
+      ],
+      "description": "Independent oracle",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T12",
+      "verification": []
+    },
+    "T13": {
+      "acceptance_criteria": [],
+      "artifacts": [
+        "artifacts/psrr_v1_master/parity/full_lifecycle_parity.json"
+      ],
+      "attempt_count": 1,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T11",
+        "T12"
+      ],
+      "description": "Reference/replay parity",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [
+        "Full execution-ledger parity passed against the independent lifecycle oracle."
+      ],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T13",
+      "verification": []
+    },
+    "T14": {
+      "acceptance_criteria": [],
+      "artifacts": [
+        "artifacts/psrr_v1_master/causality/t14_full_certification.json"
+      ],
+      "attempt_count": 1,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T13"
+      ],
+      "description": "Causality/integrity/crash-recovery certification",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [
+        "Full causality and crash/restart exactly-once certification passed."
+      ],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T14",
+      "verification": []
+    },
+    "T15": {
+      "acceptance_criteria": [],
+      "artifacts": [
+        "artifacts/psrr_v1_master/economics/t15_frozen_development.json"
+      ],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T14",
+        "T10"
+      ],
+      "description": "One frozen development economic evaluation",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [
+        "Exactly one frozen development economic run is released after T13/T14 gates."
+      ],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T15",
+      "verification": []
+    },
+    "T16": {
+      "acceptance_criteria": [],
+      "artifacts": [
+        "artifacts/psrr_v1_master/statistics/t16_bootstrap.json"
+      ],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T15"
+      ],
+      "description": "Independent statistical certification",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T16",
+      "verification": []
+    },
+    "T17": {
+      "acceptance_criteria": [],
+      "artifacts": [
+        "artifacts/psrr_v1_master/terminal/t17_development_terminal.json"
+      ],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T16"
+      ],
+      "description": "Development terminal decision",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T17",
+      "verification": []
+    },
+    "T18": {
+      "acceptance_criteria": [],
+      "artifacts": [
+        "artifacts/psrr_v1_master/final_manifest.json",
+        "config/previous_session_range_rejection_v1_terminal_state.json"
+      ],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T17"
+      ],
+      "description": "Final closure package or prospective protocol",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [],
+      "repair_action": null,
+      "status": "PASS",
+      "task_id": "T18",
+      "verification": []
+    },
+    "T19": {
+      "acceptance_criteria": [],
+      "artifacts": [],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T18"
+      ],
+      "description": "Dhan live semantics/prospective compatibility",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [
+        "Not required after frozen development failure; no prospective program authorized."
+      ],
+      "repair_action": null,
+      "status": "NOT_REQUIRED",
+      "task_id": "T19",
+      "verification": []
+    },
+    "T20": {
+      "acceptance_criteria": [],
+      "artifacts": [],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T19"
+      ],
+      "description": "Prospective runtime certification",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [
+        "Not required after frozen development failure; no prospective program authorized."
+      ],
+      "repair_action": null,
+      "status": "NOT_REQUIRED",
+      "task_id": "T20",
+      "verification": []
+    },
+    "T21": {
+      "acceptance_criteria": [],
+      "artifacts": [],
+      "attempt_count": 0,
+      "blocker_class": null,
+      "commit": null,
+      "dependencies": [
+        "T18",
+        "T20"
+      ],
+      "description": "Final handover",
+      "error_root_cause": null,
+      "invalidated_prior_results": [],
+      "notes": [
+        "Not required after frozen development failure; no prospective program authorized."
+      ],
+      "repair_action": null,
+      "status": "NOT_REQUIRED",
+      "task_id": "T21",
+      "verification": []
+    }
+  },
+  "tasks_fail_terminal": 0,
+  "tasks_pass": 22,
+  "tasks_remaining_actionable": 0,
+  "tasks_total": 32,
+  "terminal_manifest_sha256": "d4f036f05fc30e8d4574b3e3d2b35a35c682a86cb132ecbac10eb977eec0ba0c",
+  "updated_at": "2026-10-14T02:47:46.588484+05:30",
+  "version": "psrr-v1-master-completion-state-1"
+}

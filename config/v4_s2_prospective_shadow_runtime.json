@@ -1,0 +1,56 @@
+{
+  "runtime": "V4_S2_PROSPECTIVE_SHADOW",
+  "runtime_version": "v1",
+  "enabled": false,
+  "runtime_status": "ARCHIVED_NOT_AUTHORIZED_AFTER_DEVELOPMENT_FAILURE",
+  "terminal_state_config": "config/v4_route_b_terminal_state.json",
+  "candidate_id": "V4_S2_BAR_VWAP_EXTREME_REVERSION_V1",
+  "candidate_hash": "6b0c89cc186ac29ba31a06b414c985b2e921b3e8d75afcb49820c376b10270b5",
+  "strategy_config": "config/v4_s2_bar_vwap_extreme_reversion_v1.json",
+  "strategy_config_hash": "a9c2cf88d59e161c00773f053a2d7762a8102b7d24f238714931ac8b050357c2",
+  "candidate_config": "config/v4_s2_prospective_candidate.json",
+  "protocol_config": "config/v4_s2_prospective_confirmation.json",
+  "protocol_hash": "cf78aa79e475f3ddfb66a495a2ea4ccebd2334909accd29927b9b6808803f8d8",
+  "runtime_code_file": "nse_v2/v4_s2_shadow.py",
+  "runtime_code_hash": "3f891d5f5efc0abc29418ffa2671f724c70e18f0d6a77bcf0fdee1a238c6228a",
+  "universe_hash": "af271a5efef0f41ea157629553319635538871a884528f67e789d26c2640079b",
+  "corpus_hash": "24922f42d5da940e5bed3e227cbafa9f35b64f035a9dc49c13044c9aa13fa61f",
+  "prospective_start": "2026-10-14",
+  "start_rule": "next_valid_regular_nse_session_after_protocol_freeze_and_shadow_readiness",
+  "prospective_namespace": "prospective/s2/6b0c89cc186ac29ba31a06b414c985b2e921b3e8d75afcb49820c376b10270b5",
+  "universe_config": "config/cp5_universe_v1.json",
+  "market_data": {
+    "provider": "dhan_read_only",
+    "equity_segment": "NSE_EQ",
+    "index_segment": "IDX_I",
+    "nifty_security_id": "13",
+    "historical_interval": "1m",
+    "raw_timestamp": "Dhan epoch converted to Asia/Kolkata",
+    "quote_timestamp": "local receipt timestamp; Dhan LTT stored separately"
+  },
+  "controls": {
+    "read_only_market_data": true,
+    "generate_frozen_signals": true,
+    "simulated_fills_only": true,
+    "write_prospective_ledger": true,
+    "development_ledger_write": false,
+    "production_portfolio_mutation": false,
+    "real_order_api": false,
+    "auto_entry": false,
+    "sealed_holdout_access": false
+  },
+  "safety": {
+    "edge_proven": false,
+    "paper_auto_ready": false,
+    "auto_entry_hard_blocked": true,
+    "real_order_path_disabled": true,
+    "legacy_v2_sealed_holdout": "RETAIN_LOCKED",
+    "sealed_unseal_count": 0
+  },
+  "stopping_rule": {
+    "minimum_completed_trades": 300,
+    "minimum_active_sessions": 100,
+    "minimum_unique_issuers": 10,
+    "maximum_regular_sessions": 252
+  }
+}

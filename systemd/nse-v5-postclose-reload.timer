@@ -1,0 +1,10 @@
+[Unit]
+Description=Reload NSE V5 master after post-close finalization
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 16:20:00 Asia/Kolkata
+Persistent=true
+Unit=nse-v5-postclose-reload.service
+
+[Install]
+WantedBy=timers.target

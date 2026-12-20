@@ -1,0 +1,20 @@
+{
+  "adaptive": false,
+  "decision_session_rule": "first regular NSE equity session whose 08:45 IST cutoff is strictly after event timestamp",
+  "holiday_source": "https://www.nseindia.com/api/holiday-master",
+  "phase": "V3-F0.1",
+  "price_information_used": false,
+  "research_program": "V3",
+  "sample_hash": "119034a475030cc019de88dcbbf2532e241d39658f82fdf3837411c8cbf9dbb7",
+  "schema_version": "nse-v3-f01-event-session-mapping-v1",
+  "sealed_rejected_paths": [
+    "sealed/",
+    "legacy sealed/"
+  ],
+  "timing_buckets": {
+    "A": "PRIOR_REGULAR_CLOSE_TO_0845",
+    "B": "0845_TO_0915",
+    "C": "INTRADAY_AFTER_0915",
+    "D": "OTHER"
+  }
+}

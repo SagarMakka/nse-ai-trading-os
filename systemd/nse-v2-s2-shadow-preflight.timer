@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the S2 prospective shadow pre-market gate once
+
+[Timer]
+OnCalendar=2026-10-14 08:40:00 Asia/Kolkata
+Persistent=false
+Unit=nse-v2-s2-shadow-preflight.service
+
+[Install]
+WantedBy=timers.target

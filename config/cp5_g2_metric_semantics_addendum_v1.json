@@ -1,0 +1,159 @@
+{
+  "addendum_version": "cp5-g2-metric-semantics-addendum-v1",
+  "original_g2_hypothesis_hash": "e7c0462880f4b09bf1a9516d93e6b440684e60b443d9869909ac75feb9ab9391",
+  "original_g2_advancement_criteria_hash": "310dc555e992042bc5ac37dc9e98beab405122f307be37cf59949ae37f52b8c7",
+  "original_g2_preregistration_commit": "9309d575b7d5a12ab6de8c588c2546c8a86bbbd5",
+  "scope": "semantics_only; no changes to hypothesis, event rule, threshold, features, targets, horizons, model families, folds, budget, costs, or numeric gates",
+  "pre_result": true,
+  "economic_trade": {
+    "definition": "A trade surviving the frozen event rule, event deduplication, model decision, abstention policy, and one-active-trade-per-symbol-per-horizon overlap rule.",
+    "net20": "frozen equal-notional economic trade return after exactly 20 bps round-trip friction",
+    "net30": "the identical selected trade set and outcomes after exactly 30 bps round-trip friction; no 30 bps reselection",
+    "economic_trade_count": "number of actual deduplicated, non-overlapping economic trades across all seven outer validation folds; excludes raw events, predictions, abstentions, duplicate shock bars, and suppressed overlaps"
+  },
+  "net_expectancy": {
+    "net20": "arithmetic mean of NET20_i over all economic trades, in bps per trade",
+    "net30": "arithmetic mean of NET30_i over the identical economic trade set, in bps per trade",
+    "zero_trade_policy": "undefined; all profitability advancement gates fail"
+  },
+  "profit_factor": {
+    "basis": "NET20_i after primary cost",
+    "gross_profit": "sum(max(NET20_i, 0))",
+    "gross_loss": "abs(sum(min(NET20_i, 0)))",
+    "formula": "GROSS_PROFIT_20 / GROSS_LOSS_20",
+    "zero_loss_policy": {
+      "loss_positive_profit": "+INF; PF gate passes",
+      "loss_zero_profit_zero": "undefined; PF gate fails",
+      "profit_zero_loss_positive": 0.0
+    },
+    "gate": 1.15
+  },
+  "symbol_contribution": {
+    "net_contribution": "sum(NET20_i) for each symbol across all economic trades",
+    "absolute_contribution": "abs(symbol net contribution)",
+    "total_denominator": "sum of absolute contributions across all 20 frozen-universe symbols",
+    "weight": "absolute symbol contribution divided by total absolute symbol contribution",
+    "zero_denominator_policy": "top1, top3, HHI, and effective-symbol metrics undefined; their gates fail",
+    "zero_contribution_symbols": "included with weight zero",
+    "contribution_metric": "absolute normalized NET20 symbol-P&L contribution shares"
+  },
+  "concentration": {
+    "top1": "maximum symbol weight",
+    "top3": "sum of the three largest symbol weights",
+    "pnl_hhi": "sum of squared symbol weights across all 20 symbols",
+    "effective_symbol_count": "1 / PNL_HHI; undefined and gate-failing when HHI is undefined or nonpositive",
+    "gates": {
+      "top1_max": 0.35,
+      "top3_max": 0.55,
+      "pnl_hhi_max": 0.25,
+      "effective_symbol_count_min": 4.0
+    },
+    "trade_count_hhi": false
+  },
+  "best_month": {
+    "assignment": "calendar month of economic-trade decision timestamp",
+    "month_contribution": "sum NET20_i assigned to month",
+    "month_absolute_contribution": "abs(month contribution)",
+    "denominator": "sum absolute monthly contributions",
+    "formula": "maximum absolute monthly contribution divided by total absolute monthly contribution",
+    "zero_denominator_policy": "undefined; gate fails",
+    "gate_max": 0.35,
+    "timezone": "Asia/Kolkata decision timestamp"
+  },
+  "balanced_long_short": {
+    "n": "total economic trade count",
+    "long_trade_share": "N_LONG / N",
+    "short_trade_share": "N_SHORT / N",
+    "long_net20_expectancy": "mean NET20_i among LONG trades",
+    "short_net20_expectancy": "mean NET20_i among SHORT trades",
+    "pass_requires_all": [
+      "N_LONG > 0",
+      "N_SHORT > 0",
+      "LONG_TRADE_SHARE >= 0.20",
+      "SHORT_TRADE_SHARE >= 0.20",
+      "LONG_NET20_EXPECTANCY > 0.0 bps",
+      "SHORT_NET20_EXPECTANCY > 0.0 bps"
+    ],
+    "zero_trade_policy": "N=0 or either side has zero trades fails",
+    "exact_zero_expectancy": "not positive; fails"
+  },
+  "maximum_drawdown": {
+    "basis": "NET20_i only",
+    "notional": "equal normalized notional from frozen evaluator",
+    "ordering": "assign P&L to exit timestamp; sum simultaneous exits; sort unique exit timestamps chronologically",
+    "equity": "E_0=0; E_k cumulative timestamp-bucket NET20 P&L",
+    "peak": "PEAK_k=max(0,E_1,...,E_k)",
+    "drawdown": "DD_k=PEAK_k-E_k",
+    "formula": "maximum DD_k in bps-equivalent P&L",
+    "zero_trade_policy": "undefined; gate fails",
+    "gate_max_bps": 5000.0
+  },
+  "positive_outer_folds": {
+    "fold_trade_count": "number of economic trades whose decision belongs to the outer validation fold",
+    "fold_net20_pnl": "sum NET20_i in that fold",
+    "positive_definition": "fold trade count >= 1 AND fold NET20 P&L > 0",
+    "zero_trade": "not positive",
+    "zero_pnl": "not positive",
+    "invalid_metric": "candidate gate fails",
+    "denominator": 7,
+    "gate_min": 5
+  },
+  "session_blocks": {
+    "block_unit": "one NSE trading date from economic-trade decision timestamp",
+    "active_definition": "date with at least one economic trade",
+    "inactive_zero_trade_policy": "excluded from positive-session ratio denominator; neither positive nor negative",
+    "session_net20_pnl": "sum NET20_i initiated on the date",
+    "positive_definition": "session NET20 P&L > 0",
+    "zero_pnl": "active but non-positive",
+    "minimum_observations": 1,
+    "positive_ratio": "positive active sessions divided by total active sessions",
+    "zero_active_sessions": "undefined; gate fails",
+    "remainder_policy": "not applicable; natural exchange sessions, no artificial chunks",
+    "gate_min": 0.60
+  },
+  "cost_basis": {
+    "primary_gate_cost_bps": 20.0,
+    "robustness_expectancy_cost_bps": 30.0,
+    "concentration_and_other_primary_metrics": "NET20 unless explicitly defined otherwise above",
+    "net30_role": "NET_EXPECTANCY_30BPS >= 0.0 gate only",
+    "trade_set": "identical trade set selected without reference to 30 bps results"
+  },
+  "numeric_precision": {
+    "comparisons": "full precision values",
+    "display_rounding": "never used for pass/fail",
+    "tolerance": "no result-dependent tolerance; fixed machine epsilon only for genuine arithmetic-zero checks"
+  },
+  "uncertainty_report": {
+    "informational_only": true,
+    "resampling_unit": "active NSE trading date session block",
+    "method": "session-cluster bootstrap with replacement, preserving all trades within selected sessions",
+    "replicates": 10000,
+    "seed": 20261010,
+    "interval": "95% interval for primary NET20 expectancy",
+    "gate_override": false
+  },
+  "numeric_gates_unchanged": {
+    "net20_min_bps": 5.0,
+    "net30_min_bps": 0.0,
+    "profit_factor20_min": 1.15,
+    "economic_trades_min": 300,
+    "positive_outer_folds_min": 5,
+    "top1_max": 0.35,
+    "top3_max": 0.55,
+    "pnl_hhi_max": 0.25,
+    "effective_symbol_count_min": 4.0,
+    "best_month_max": 0.35,
+    "max_drawdown20_max_bps": 5000.0,
+    "positive_session_block_ratio_min": 0.60
+  },
+  "invariants": {
+    "g2_hypothesis_changed": false,
+    "g2_numeric_gates_changed": false,
+    "event_threshold_changed": false,
+    "features_changed": false,
+    "horizons_changed": false,
+    "costs_changed": false,
+    "sealed_access": false,
+    "model_results_generated": false
+  }
+}

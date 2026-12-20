@@ -1,0 +1,50 @@
+{
+  "contract": "V4_S2_WARMUP_RUNTIME_V1",
+  "enabled": false,
+  "runtime_status": "ARCHIVED_NOT_AUTHORIZED_AFTER_DEVELOPMENT_FAILURE",
+  "terminal_state_config": "config/v4_route_b_terminal_state.json",
+  "candidate_id": "V4_S2_BAR_VWAP_EXTREME_REVERSION_V1",
+  "candidate_hash": "6b0c89cc186ac29ba31a06b414c985b2e921b3e8d75afcb49820c376b10270b5",
+  "collection_start": "2026-10-14",
+  "required_rolling_history_sessions": 20,
+  "universe": "existing_frozen_20_stock_universe",
+  "source": "Dhan current-day read-only 1-minute OHLCV polling",
+  "timestamp_semantics": {
+    "source": "start-labelled_one-minute_bar",
+    "receipt": "local_wall_clock_and_monotonic_receipt_retained",
+    "completion": "source_timestamp_plus_one_minute",
+    "current_day_only": true,
+    "no_backfill": true
+  },
+  "warmup_only": {
+    "economic_signal_eligible": false,
+    "economic_session_count_increment": false,
+    "active_session_count_increment": false,
+    "trade_count_increment": false,
+    "economic_pnl_summary": false
+  },
+  "validity": {
+    "only_regular_nse_sessions_count": true,
+    "required_symbols_and_clock_points_complete": true,
+    "missing_data_is_not_zero": true,
+    "synthetic_bars": false,
+    "forward_fill": false,
+    "interpolation": false,
+    "finalized_sessions_are_immutable": true,
+    "corrections_use_amendments": true
+  },
+  "activation_gates": [
+    "WARMUP_SESSIONS_COMPLETE",
+    "WARMUP_HISTORY_VALIDATED",
+    "LIVE_LOOP_PARITY",
+    "CRASH_RECOVERY_PARITY",
+    "CURRENT_DAY_POLLING_CAUSALITY"
+  ],
+  "safety": {
+    "real_order_path_disabled": true,
+    "auto_entry_hard_blocked": true,
+    "paper_auto_ready": false,
+    "sealed_unseal_count": 0,
+    "sealed_economic_content_accessed": false
+  }
+}

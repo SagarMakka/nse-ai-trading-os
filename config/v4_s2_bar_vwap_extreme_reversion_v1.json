@@ -1,0 +1,3 @@
+{
+  "id":"V4_S2_BAR_VWAP_EXTREME_REVERSION_V1","family":"BAR_VWAP_EXTREME_REVERSION","proxy_name":"BAR_VWAP_PROXY","typical_price":"(high+low+close)/3","signal_completed_5m":["10:00","13:30"],"history_sessions":20,"mad_multiplier":1.4826,"scale_floor":0.0005,"z_threshold":2.5,"deviation_floor":0.004,"turnaround":"last_5m_same_direction_reversion_and_30m_excess_opposite","target":"frozen_bar_vwap_proxy","stop":"symmetric_target_distance","stop_distance":[0.003,0.02],"one_attempt":true
+}

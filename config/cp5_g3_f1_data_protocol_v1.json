@@ -1,0 +1,83 @@
+{
+  "schema_version": "cp5-g3-f1-data-protocol-v1",
+  "scope": {
+    "development_start": "2021-10-11",
+    "development_max_date": "2026-07-09",
+    "sealed_start": "2026-07-10",
+    "sealed_end": "2026-10-08",
+    "post_cutoff_data_used": false,
+    "sealed_final_state": "SEALED_LOCKED",
+    "sealed_unseal_count": 0,
+    "sealed_economic_content_accessed": false,
+    "bulk_acquisition_performed": false,
+    "g3_f1_results_generated": false,
+    "g3_f1_model_trained": false
+  },
+  "identity": {
+    "nifty": {
+      "name": "NIFTY 50",
+      "security_id": "13",
+      "exchange_segment": "IDX_I",
+      "instrument": "INDEX",
+      "mapping_version": "cp5-g3-f1-nifty-index-identity-v1"
+    },
+    "india_vix": {
+      "name": "INDIA VIX",
+      "security_id": "21",
+      "exchange_segment": "IDX_I",
+      "instrument": "INDEX",
+      "mapping_version": "cp5-g3-f1-india-vix-index-identity-v1"
+    }
+  },
+  "source_contract": {
+    "historical_endpoint": "Dhan /v2/charts/intraday",
+    "historical_interval": "5m",
+    "raw_timestamp_semantics": "Dhan start-labelled 5-minute bar timestamp",
+    "timezone": "Asia/Kolkata",
+    "expected_session_range": "09:15:00 through 15:25:00 inclusive as bar starts",
+    "point_in_time_rule": "bar values become eligible only at timestamp plus five minutes",
+    "nifty_information_available_at": "completed 5-minute bar timestamp plus one 5-minute interval",
+    "vix_information_available_at": "completed 5-minute bar timestamp plus one 5-minute interval; conservative lag",
+    "missingness_policy": "reject duplicate/null rows; quarantine missing expected bars; no forward fill, interpolation, or synthetic bars",
+    "asof_join_policy": "use only rows whose available_at is at or before the decision timestamp",
+    "economic_values_in_audit": false
+  },
+  "historical_probe": {
+    "dates": ["2021-10-11", "2022-01-03", "2023-06-01", "2024-06-03", "2025-06-02", "2026-07-08"],
+    "source_status": "HTTP_200",
+    "schema": ["close", "high", "low", "open", "timestamp", "volume"],
+    "structural_only": true,
+    "observed_nifty_and_vix_rows": [150, 150, 150, 150, 151, 150],
+    "observed_duplicates": 0,
+    "observed_missing_expected_5m": 0
+  },
+  "acquisition_protocol": {
+    "namespace": "C:/NSE2-CP5/g3/development/f1",
+    "request_chunks": "non-overlapping calendar chunks of at most 90 days",
+    "raw_archive": "exact authenticated response envelope, compressed and content-addressed",
+    "normalization": "cp5-g3-f1-normalization-v1; canonical UTC-free Asia/Kolkata timestamps, deterministic field order, typed rows",
+    "checksum": "SHA-256 for every raw chunk and normalized chunk",
+    "resume": "resume only when request bounds, endpoint, parameters, auth profile, and prior checksum match",
+    "credential_boundary": "Dhan auth remains on nse-vps; no PIN, TOTP secret, or access token copied to Windows",
+    "post_cutoff_request": "reject any request whose end date exceeds 2026-07-09",
+    "structural_qc": ["schema", "timestamp_order", "duplicate_count", "expected_session_coverage", "null_count", "chunk_hash"],
+    "estimated_storage": "0.05-0.25 GiB for raw plus normalized NIFTY and INDIA VIX 5-minute development history"
+  },
+  "official_sources": [
+    "https://dhanhq.co/docs/v2/historical-data/",
+    "https://dhanhq.co/docs/v2/instruments/",
+    "https://www.nseindia.com/static/products-services/indices-nifty50-index",
+    "https://www.nseindia.com/static/products-services/indices-indiavix-index",
+    "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/India_VIX_comp_meth.pdf"
+  ],
+  "live_parity": {
+    "status": "PARTIAL",
+    "reason": "The same Dhan index identities can be observed live, but live ticks must be aggregated with the frozen 5-minute start-label and completed-bar availability contract.",
+    "fields": [
+      {"field": "NIFTY level", "historical_source": "Dhan intraday index candles", "live_source": "Dhan live index quote/market feed", "parity": "PARTIAL"},
+      {"field": "India VIX level", "historical_source": "Dhan intraday index candles", "live_source": "Dhan live index quote/market feed", "parity": "PARTIAL"},
+      {"field": "returns and changes", "historical_source": "derived from completed historical bars", "live_source": "derived from completed live 5-minute bars", "parity": "YES under frozen aggregation"}
+    ]
+  },
+  "data_protocol_hash": "5147fc076cf6c25ace2af1ddcfa032dc679aef1d056e84b381ef70474bd04268"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "nse-v3-e1-point-in-time-eps-contract-v1",
+  "expert_id": "V3_E1_EARNINGS_CONTINUATION_V1",
+  "status": "PREREGISTERED_DATA_ADMISSION_PENDING",
+  "frozen_sample_count": 50,
+  "frozen_sample_hash": "119034a475030cc019de88dcbbf2532e241d39658f82fdf3837411c8cbf9dbb7",
+  "required_current_value": "original quarterly consolidated diluted EPS",
+  "forbidden_substitutions": ["standalone EPS", "basic EPS", "annual EPS", "later restated EPS"],
+  "required_history": "q through q-12, each using value available at its original publication time",
+  "seasonal_difference": "d_q = EPS_q - EPS_(q-4)",
+  "required_prior_differences": "d_(q-k) for k=1..8",
+  "revision_policy": "append later revisions; preserve original value and original available_at",
+  "availability_rule": "exchange dissemination timestamp, with local receipt retained for live parity",
+  "session_rule": "first regular NSE session whose 08:45 IST cutoff is strictly after event timestamp",
+  "corporate_action_policy": "only point-in-time defensible transformations; no hindsight-adjusted vendor values",
+  "inventory_policy": "compare frozen sample against independent official announcement/result inventory where available",
+  "live_available_at": "max(exchange dissemination timestamp, local receipt timestamp)",
+  "economic_access": {
+    "before_admission_pass": "provenance, counts, coverage, timestamps, identity, sample adequacy only",
+    "blocked": ["returns", "P&L", "profit factor", "drawdown", "expectancy", "backtest"]
+  },
+  "allowed_statuses": ["PASS", "DATA_UNQUALIFIED", "INCONCLUSIVE"],
+  "sealed_state": "SEALED_LOCKED",
+  "sealed_unseal_count": 0,
+  "hash_excludes": ["data_admission_hash"]
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=Schedule read-only PSRR V1 Dhan boundary packet capture
+
+[Timer]
+OnCalendar=Mon..Fri 09:10:00 Asia/Kolkata
+Persistent=false
+Unit=previous-session-range-rejection-v1-boundary-capture.service
+
+[Install]
+WantedBy=timers.target

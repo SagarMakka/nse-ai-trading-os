@@ -1,0 +1,41 @@
+{
+  "protocol": "V4_S2_PROSPECTIVE_CONFIRMATION_V1",
+  "candidate_id": "V4_S2_BAR_VWAP_EXTREME_REVERSION_V1",
+  "candidate_hash": "6b0c89cc186ac29ba31a06b414c985b2e921b3e8d75afcb49820c376b10270b5",
+  "prospective_start": "2026-10-14",
+  "start_rule": "next_valid_regular_nse_session_after_protocol_freeze",
+  "universe": "existing_frozen_20_stock_universe",
+  "stopping_rule": {
+    "minimum_completed_trades": 300,
+    "minimum_active_regular_sessions": 100,
+    "minimum_unique_issuers": 10,
+    "maximum_regular_sessions": 252,
+    "no_extension_beyond_maximum": true
+  },
+  "economic_gates": {
+    "primary_net_expectancy_bps_min": 10,
+    "stress_net_expectancy_bps_min": 0,
+    "net_profit_factor_min": 1.15,
+    "maximum_drawdown_fraction": 0.05,
+    "execution_integrity": "PASS",
+    "risk_integrity": "PASS"
+  },
+  "inference": {
+    "one_sided_alpha": 0.05,
+    "confidence": 0.95,
+    "daily_returns_include_zero_trade_days": true,
+    "bootstrap_replications": 10000,
+    "primary_block_sessions": 5,
+    "sensitivity_block_sessions": 20,
+    "primary_lower_bound_must_exceed_zero": true
+  },
+  "prohibitions": ["refit", "retune", "threshold_change", "universe_change", "sealed_holdout_access"],
+  "safety": {
+    "prospective_shadow_mode": "NOT_STARTED_UNTIL_PAPER_SAFETY_PASS",
+    "edge_proven": false,
+    "paper_auto_ready": false,
+    "auto_entry_hard_blocked": true,
+    "real_order_path_disabled": true,
+    "sealed_unseal_count": 0
+  }
+}

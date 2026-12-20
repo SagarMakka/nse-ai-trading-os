@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd /root/nse-trading-engine
+if [[ "${1:-}" == "--watch" ]]; then
+  shift
+  exec env PYTHONPATH=. venv/bin/python scripts/auto_healer_loop.py "$@"
+fi
+exec env PYTHONPATH=. venv/bin/python scripts/auto_healer_once.py "$@"

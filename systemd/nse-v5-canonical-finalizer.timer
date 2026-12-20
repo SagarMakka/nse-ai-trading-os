@@ -1,0 +1,10 @@
+[Unit]
+Description=NSE V5 canonical post-close session finalizer
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 16:05:00 Asia/Kolkata
+Persistent=true
+Unit=nse-v5-canonical-finalizer.service
+
+[Install]
+WantedBy=timers.target

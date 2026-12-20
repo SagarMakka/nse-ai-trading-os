@@ -1,0 +1,50 @@
+{
+  "policy_version": "cp5-universe-policy-v1",
+  "selection_cutoff": "2026-07-09",
+  "candidate_pool": {
+    "index": "NIFTY 100",
+    "snapshot_requirement": "authoritative point-in-time constituent snapshot effective on or before selection_cutoff",
+    "preferred_source": "official NSE Indices historical archive",
+    "ordinary_cash_equity_only": true,
+    "excluded_instrument_types": ["ETF", "INDEX", "PREFERENCE_SHARE", "WARRANT", "REIT", "INVIT", "NON_EQUITY"]
+  },
+  "history": {
+    "minimum_usable_trading_sessions": 756,
+    "minimum_history_span_days": 1095,
+    "latest_allowed_date": "2026-07-09",
+    "invalid_or_missing_rows_excluded": true
+  },
+  "liquidity": {
+    "lookback_trading_sessions": 120,
+    "minimum_valid_sessions": 100,
+    "metric": "median_daily_traded_value_inr",
+    "daily_traded_value_definition": "daily_close_inr multiplied by daily_volume_shares",
+    "floor_inr": 1000000000,
+    "ranking_order": "descending_metric_then_ascending_symbol",
+    "forbidden_inputs": ["future_returns", "future_liquidity", "alpha", "sharpe", "momentum", "model_predictions", "profitability"]
+  },
+  "sector": {
+    "classification": "point_in_time_broad_sector_effective_on_or_before_selection_cutoff",
+    "maximum_selected_per_broad_sector": 4,
+    "replacement_rule": "scan the frozen eligible ranking in order and select the next candidate whose sector remains below the cap"
+  },
+  "selection": {
+    "target_size": 20,
+    "selection_rule": "top eligible candidates in deterministic ranking subject to sector cap",
+    "shortfall_rule": "report shortfall; never weaken history, liquidity, instrument, or data-quality rules",
+    "existing_symbols_are_not_forced": true
+  },
+  "intraday_feasibility": {
+    "required_for_final_candidates": true,
+    "latest_allowed_date": "2026-07-09",
+    "representative_dates": ["2023-07-10", "2026-07-09"],
+    "failure_replacement_rule": "replace deterministically with the next frozen eligible ranked candidate satisfying the sector cap",
+    "orders_allowed": false
+  },
+  "canonicalization": {
+    "json_encoding": "utf-8",
+    "sort_keys": true,
+    "separators": [",", ":"],
+    "volatile_fields_forbidden": ["generated_at", "run_id", "current_date"]
+  }
+}

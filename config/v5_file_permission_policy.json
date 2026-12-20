@@ -1,0 +1,14 @@
+{
+  "program_id": "NSE_V5_MICROSTRUCTURE_DATA_PROGRAM",
+  "owner": "nse",
+  "group": "nse",
+  "directory_mode": "2770",
+  "file_mode": "0660",
+  "umask": "0007",
+  "parent_traverse": "owner_and_service_group_only",
+  "root_maintenance": "drop_to_nse_before_output_creation",
+  "world_writable": false,
+  "production_service_untouched": true,
+  "real_order_path_disabled": true,
+  "sealed_data_accessed": false
+}

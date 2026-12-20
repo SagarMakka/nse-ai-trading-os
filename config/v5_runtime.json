@@ -1,0 +1,16 @@
+{
+  "release_id": "v5-operational-repair-20261015-v4",
+  "service_user": "nse",
+  "state_root": "/var/lib/nse-v5",
+  "log_root": "/var/log/nse-v5",
+  "runtime_root": "/run/nse-v5",
+  "auth_source": "/etc/nse-v2/dhan-auth.env and approved token cache",
+  "market_timezone": "Asia/Kolkata",
+  "data_source": "Dhan read-only WebSocket",
+  "request_code": 21,
+  "real_order_path_disabled": true,
+  "alpha_unlock": false,
+  "sealed_data_access": false,
+  "restart_policy": "on-failure with bounded backoff",
+  "no_busy_loop_when_closed": true
+}

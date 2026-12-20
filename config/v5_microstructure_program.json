@@ -1,0 +1,21 @@
+{
+  "program_id": "NSE_V5_MICROSTRUCTURE_DATA_PROGRAM",
+  "purpose": "read-only microstructure observation and data-quality qualification",
+  "scientific_state": "DATA_ONLY_NO_ALPHA_UNLOCK",
+  "strategy_research": false,
+  "backtest": false,
+  "pnl_returns_labels": false,
+  "sealed_data_access": false,
+  "real_order_path_disabled": true,
+  "paper_auto_ready": false,
+  "fixed_universe_config": "config/cp5_universe_v1.json",
+  "fixed_universe_hash": "af271a5efef0f41ea157629553319635538871a884528f67e789d26c2640079b",
+  "context_instruments": ["NIFTY"],
+  "context_subscriptions": [{"name": "NIFTY 50", "exchange_segment": "IDX_I", "security_id": "13"}],
+  "subscription_request_code": 21,
+  "fallback_request_codes": [17, 15],
+  "provider": "Dhan v2 WebSocket",
+  "provider_every_trade_guarantee": "UNVERIFIED",
+  "raw_retention": "all qualified horizon; no overwrite",
+  "data_roots": {"state": "/var/lib/nse-v5", "logs": "/var/log/nse-v5", "runtime": "/run/nse-v5"}
+}

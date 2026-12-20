@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Auto-Healer Intelligence CLI wrapper
+# Safe diagnostic and advisory layer for the NSE paper trading engine.
+# Usage: nse-auto-healer-intelligence [--doctor|--status|--plan|--dry-run|--daily-review|--execute-safe]
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+export PYTHONPATH="$ROOT:${PYTHONPATH:-}"
+
+exec python3 "$ROOT/scripts/auto_healer_intelligence.py" "$@"

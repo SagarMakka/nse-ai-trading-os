@@ -1,0 +1,26 @@
+[Unit]
+Description=Paperclip old NSE issue-board UI
+After=network.target
+
+[Service]
+Type=simple
+User=paperclip
+Group=paperclip
+WorkingDirectory=/home/paperclip
+Environment=PAPERCLIP_HOME=/home/paperclip/.paperclip
+Environment=HOST=127.0.0.1
+Environment=PORT=13100
+Environment=HEARTBEAT_SCHEDULER_ENABLED=false
+Environment=PAPERCLIP_MIGRATION_PROMPT=never
+Environment=PAPERCLIP_MIGRATION_AUTO_APPLY=false
+Environment=PAPERCLIP_DB_BACKUP_ENABLED=false
+ExecStart=/usr/bin/node /home/paperclip/.npm/_npx/43414d9b790239bb/node_modules/@paperclipai/server/dist/index.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=60
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

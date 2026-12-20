@@ -1,0 +1,3 @@
+{
+  "id":"V4_S3_CROSS_SECTIONAL_RELATIVE_STRENGTH_V1","family":"CROSS_SECTIONAL_RELATIVE_STRENGTH","decision_time":"10:00","minimum_valid_stocks":18,"ranking":"descending_stock_minus_nifty_return_from_09:15","long_ranks":[1,2],"short_ranks":[20,19],"pairing":[[1,20],[2,19]],"leg_notional_fraction":0.10,"pair_stop_fraction":0.02,"exit":"14:45","no_rebalance":true
+}

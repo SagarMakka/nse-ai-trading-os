@@ -1,0 +1,175 @@
+{
+  "schema_version": "nse-v3-e1-earnings-continuation-v1",
+  "research_program": "V3",
+  "expert_id": "V3_E1_EARNINGS_CONTINUATION_V1",
+  "state": "PREREGISTERED_DATA_ADMISSION_PENDING",
+  "hypothesis": "For qualifying positive quarterly earnings events, positive stock-specific opening confirmation may exhibit residual same-day continuation after 09:45 sufficient for positive net expectancy after conservative execution costs.",
+  "economic_access": {
+    "data_admission_required": true,
+    "current_status": "PENDING",
+    "allowed_before_pass": ["data provenance", "event counts", "coverage", "timestamps", "identity", "sample adequacy estimates"],
+    "blocked_before_pass": ["post-entry returns", "trade P&L", "profit factor", "drawdown", "strategy expectancy"]
+  },
+  "data_admission": {
+    "sample_count": 50,
+    "selection": "original quarterly-result filings selected without subsequent-return information",
+    "required_fields": ["issuer", "historical symbol", "ISIN where available", "quarter", "original filing", "dissemination timestamp", "consolidated/standalone status", "EPS units", "revision handling", "original document", "historical/live field equivalence"],
+    "terminal_states": ["PASS", "DATA_UNQUALIFIED", "INCONCLUSIVE"],
+    "maximum_effort": "10 working days"
+  },
+  "parent_universe": {
+    "instrument_scope": "NSE ordinary cash equities",
+    "top_n": 300,
+    "reconstitution": "monthly",
+    "ranking": "previous 60 completed trading sessions median DAILY_TRADED_VALUE",
+    "availability": "previous month-end only",
+    "historical_identity": ["listings", "delistings", "symbol changes", "mergers", "instrument eligibility", "contemporaneous trading restrictions"],
+    "retrospective_today_universe_forbidden": true
+  },
+  "event_eligibility": {
+    "filing": "ORIGINAL quarterly financial-result event",
+    "publication_window": "after 16:00 IST on previous regular session or intervening weekend/holiday",
+    "available_by": "08:45 IST on decision session",
+    "required_financial_measure": "original quarterly CONSOLIDATED DILUTED EPS",
+    "eps_current_historical_comparability": true,
+    "eps_warmup_quarters": 12,
+    "units_share_basis_corporate_action_comparable": true,
+    "parent_universe_member": true,
+    "contemporaneous_trading_eligible": true,
+    "nse_bse_deduplication": "prefer NSE identity; retain causal record linkage",
+    "revision_rule": "later revisions append; never replace original point-in-time filing"
+  },
+  "seasonal_earnings_surprise_proxy": {
+    "name": "SEASONAL_EARNINGS_SURPRISE_PROXY",
+    "d_q": "EPS_q - EPS_(q-4)",
+    "prior_differences": "d_(q-k) = EPS_(q-k) - EPS_(q-k-4), k=1..8",
+    "score": "(d_q - mean(d_(q-1)..d_(q-8))) / sample_sd(d_(q-1)..d_(q-8))",
+    "eligibility": ["EPS_q > 0", "S_q >= 1.0", "sample_sd > 0", "all required historical values valid"],
+    "alternative_surprise_formulas": "forbidden"
+  },
+  "opening_confirmation": {
+    "observation": "completed market observations through 09:45 IST",
+    "stock_opening_return": "return from accepted 09:15 reference to completed 09:45 information",
+    "nifty_opening_return": "same interval",
+    "rule": "STOCK_OPENING_RETURN > 0 AND STOCK_OPENING_RETURN - NIFTY_OPENING_RETURN > 0",
+    "additional_indicators": "none"
+  },
+  "candidate_ordering": {
+    "sort": ["descending S_q", "descending lagged point-in-time liquidity", "ascending ISIN"],
+    "maximum_entries_per_day": 5,
+    "issuer_event_attempts": 1,
+    "pyramiding": false,
+    "reentry": false
+  },
+  "execution_contract": {
+    "earliest_entry": "09:46 IST",
+    "entry_expiry": "09:47 IST",
+    "requirements": ["fresh executable quote", "stale-data gate PASS", "sufficient displayed liquidity", "participation limit PASS", "CP3 PASS"],
+    "historical_bar_label": "SCREENING_APPROXIMATION",
+    "historical_bar_limit": "cannot alone certify production execution",
+    "partial_fills_recorded": true,
+    "no_chasing_after": "09:47 IST"
+  },
+  "exit_contract": {
+    "initial_stop": "LOW of completed 09:15-09:45 opening window",
+    "stop_distance_minimum": 0.003,
+    "stop_distance_maximum": 0.02,
+    "outside_range": "NO TRADE",
+    "profit_target": false,
+    "trailing_stop": false,
+    "stop_widening": false,
+    "time_exit": "14:45 IST",
+    "overnight": false,
+    "cas_participation": false
+  },
+  "stop_execution_sensitivity": {
+    "primary": "fixed adverse-fill convention",
+    "mandatory_sensitivity": "worst-price on stop-triggering bars",
+    "favorable_intrabar_dependency": "EXECUTION_UNQUALIFIED"
+  },
+  "risk_ceilings": {
+    "planned_stop_risk_per_position_nav": 0.001,
+    "position_notional_nav": 0.10,
+    "aggregate_gross_exposure_nav": 0.50,
+    "sector_gross_exposure_nav": 0.20,
+    "max_concurrent_positions": 5,
+    "daily_loss_limit_nav": 0.0075,
+    "maximum_strategy_drawdown_nav": 0.05,
+    "participation_limit": "<=1% preceding completed five-minute traded volume plus executable-liquidity constraint",
+    "authority": "tighter of CP3 and E1; E1 cannot expand CP3"
+  },
+  "cost_model": {
+    "units": "rupees first",
+    "components": ["brokerage", "STT/statutory charges", "exchange charges", "GST", "stamp duty", "bid/ask crossing", "latency/adverse movement", "participation impact", "partial fills", "forced exits"],
+    "spread_rule": "do not double-charge spread when fill embeds it",
+    "primary": "max(20 bps, defensible modeled round-trip cost)",
+    "stress": "primary + 10 bps",
+    "floor_not_override": true
+  },
+  "development": {
+    "cutoff": "2026-07-09",
+    "blocks": [
+      ["2022-07-01", "2023-06-30"],
+      ["2023-07-01", "2024-06-30"],
+      ["2024-07-01", "2025-06-30"],
+      ["2025-07-01", "2026-07-09"]
+    ],
+    "earlier_history_allowed_only_for": ["universe construction", "EPS warm-up", "liquidity warm-up", "corporate-action adjustment"],
+    "blocks_are_not_final_holdouts": true,
+    "minimum_executable_trades": 500,
+    "minimum_active_sessions": 120,
+    "minimum_unique_issuers": 40
+  },
+  "development_gates": {
+    "notional_weighted_primary_net_expectancy_bps_min": 10,
+    "stress_net_expectancy_bps_min": 0,
+    "equal_trade_weighted_primary_net_expectancy": "> 0",
+    "profit_factor_min": 1.15,
+    "positive_blocks_min": 3,
+    "drawdown_nav_max": 0.05,
+    "delayed_entry_sensitivity": "positive",
+    "defects_forbidden": ["execution", "accounting", "risk-control", "data leakage", "point-in-time"]
+  },
+  "concentration_gates": {
+    "issuer_trade_share_max": 0.20,
+    "issuer_positive_profit_share_max": 0.20,
+    "top_3_positive_profit_share_max": 0.50,
+    "sector_positive_profit_share_max": 0.50,
+    "remove_best_issuer_remaining_net_pnl": "> 0",
+    "remove_best_calendar_quarter_remaining_net_pnl": "> 0"
+  },
+  "statistical_inference": {
+    "familywise_expert_slots": 3,
+    "one_sided_confidence": 0.9833,
+    "daily_portfolio_returns_include_zero_trade_days": true,
+    "bootstrap_replications": 10000,
+    "primary_block_length_sessions": 5,
+    "sensitivity_block_length_sessions": 20,
+    "issuer_cluster_sensitivity": true,
+    "trade_independence_assumption": false
+  },
+  "market_exposure_diagnostic": {
+    "long_only": true,
+    "market_sector_exposures_use_pre_event_information": true,
+    "diagnostic_does_not_replace_absolute_gates": true
+  },
+  "prospective_contract": {
+    "not_started": true,
+    "minimum_trades": 300,
+    "minimum_active_sessions": 60,
+    "minimum_issuers": 30,
+    "maximum_regular_sessions": 252,
+    "blocks": 4,
+    "sessions_per_block": 63,
+    "positive_blocks_min": 3,
+    "fixed_endpoint_extension_forbidden": true
+  },
+  "terminal_states": ["DATA_UNQUALIFIED", "INCONCLUSIVE_NO_RELEASE", "NO_ROBUST_EDGE", "EXECUTION_UNQUALIFIED", "PASS_DEVELOPMENT"],
+  "strategy_council_admission": "E1 admitted only after required prospective qualification",
+  "model": "deterministic expert; no model fitting or AI selector",
+  "legacy_sealed_holdout": {"state": "RETAIN_LOCKED", "unseal_count": 0, "economic_access": false},
+  "edge_proven": false,
+  "paper_auto_ready": false,
+  "auto_entry_hard_blocked": true,
+  "hash_excludes": ["preregistration_hash"]
+}

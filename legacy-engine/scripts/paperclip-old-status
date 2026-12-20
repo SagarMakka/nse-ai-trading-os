@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec /root/nse-trading-engine/scripts/paperclip_old_status.sh "$@"

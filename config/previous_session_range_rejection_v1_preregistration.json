@@ -1,0 +1,86 @@
+{
+  "strategy_id": "PREVIOUS_SESSION_RANGE_REJECTION_V1",
+  "status": "PREREGISTRATION_BLOCKED_PENDING_AUTHORITATIVE_METADATA_AND_LIVE_EVENT",
+  "alpha_rules_frozen": true,
+  "timezone": "Asia/Kolkata",
+  "development_window": {"from": "2021-10-08", "to": "2026-07-09"},
+  "universe": {
+    "source": "config/cp5_universe_v1.json",
+    "universe_hash": "af271a5efef0f41ea157629553319635538871a884528f67e789d26c2640079b",
+    "identity_rule": "stable issuer/security identity; aliases cannot create a second issuer-day attempt"
+  },
+  "session_contract": {
+    "calendar": "nse_v2/calendar.py",
+    "continuous_window": ["09:15:00", "15:15:00"],
+    "raw_minute_labels": "start_labelled_[m,m+1)",
+    "required_raw_minutes": 360,
+    "special_sessions": "ineligible",
+    "force_flat_deadline_ist": "15:00"
+  },
+  "reference_range": {
+    "session": "immediately_previous_eligible_exchange_session",
+    "high": "max qualified minute HIGH over 09:15-15:15",
+    "low": "min qualified minute LOW over 09:15-15:15",
+    "unknown_comparability": "skip",
+    "future_adjustment": "forbidden"
+  },
+  "signal": {
+    "completed_5m_window": ["09:45", "14:00"],
+    "buy": ["L < O < H", "l < L", "L < C < H"],
+    "sell": ["L < O < H", "h > H", "L < C < H"],
+    "dual_boundary": "skip",
+    "touch_equals_boundary": "no_breach",
+    "first_unambiguous_candidate_only": true
+  },
+  "portfolio": {
+    "attempts_per_issuer_session": 1,
+    "reserved_slots_per_session": 3,
+    "ordering": ["completion_time", "canonical_symbol_ascii"],
+    "failed_slot_replacement": false
+  },
+  "execution": {
+    "signal_completion_is_T": true,
+    "entry_event": "designated_T_plus_1_raw_minute_open_event",
+    "maximum_entry_delay_minutes": 0,
+    "historical_replay": "reveal_only_OPEN_at_minute_start; withhold_HLCV_until_completion",
+    "live_event": "requires_authoritative_first_eligible_trade_or_open_event",
+    "no_completed_bar_backdating": true,
+    "unknown_tick": "reject_reserved_attempt",
+    "entry_guard_before_fill": true,
+    "stop": "one_effective_tick_beyond_rejection_extreme",
+    "stop_distance_fraction": {"min": 0.004, "max": 0.006, "inclusive": true},
+    "target": "exact_2R_strictly_inside_reference_range",
+    "timeout_minutes": 30,
+    "same_minute_stop_first": true,
+    "gap_through_stop": true,
+    "missing_event": "consume_attempt_and_fail_closed"
+  },
+  "risk": {
+    "planned_loss_fraction_nav_max": 0.001,
+    "entry_notional_fraction_nav_max": 0.10,
+    "aggregate_marked_notional_fraction_nav_max": 0.30,
+    "max_concurrent_positions": 3,
+    "daily_stress_loss_fraction_session_start_nav_max": 0.003,
+    "cp3_final_authority": true,
+    "no_borrowing": true,
+    "no_overnight": true
+  },
+  "cost": {
+    "primary": "max(existing modeled all-in cost not embedded in fills, 0.002*entry_notional)",
+    "stress": "primary + 0.001*entry_notional",
+    "double_charge": false
+  },
+  "metadata_policy": {
+    "effective_tick_source": "authoritative dated schedule required; absent => ineligible",
+    "corporate_action_source": "authoritative dated comparability metadata required; unknown => skip",
+    "identity_source": "dated stable security identity required",
+    "no_present_day_substitution": true
+  },
+  "safety": {
+    "economic_test_run": "NO",
+    "feasibility_audit_run": "NO",
+    "sealed_data_opened": "NO",
+    "real_order_path_disabled": "YES",
+    "auto_entry_hard_blocked": "YES"
+  }
+}

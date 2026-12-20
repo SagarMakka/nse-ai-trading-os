@@ -1,0 +1,19 @@
+{
+  "schema_version": "nse-v3-f0-event-information-contract-v1",
+  "research_program": "V3",
+  "phase": "V3-F0",
+  "status": "DATA_FEASIBILITY_ONLY",
+  "candidate_information_family": "ORIGINAL_QUARTERLY_FINANCIAL_RESULT_ANNOUNCEMENT_EVENTS",
+  "hypothesis_exists": false,
+  "economic_analysis_performed": false,
+  "price_returns_accessed": false,
+  "target_cutoff": "2026-07-09",
+  "legacy_sealed_state": "SEALED_LOCKED",
+  "legacy_sealed_unseal_count": 0,
+  "legacy_sealed_economic_content_accessed": false,
+  "primary_timestamp_rule": "max(exchange_dissemination_timestamp, local_receipt_timestamp)",
+  "revision_rule": "original filing remains historically visible; later revisions are appended causal events",
+  "official_source": "https://www.nseindia.com/companies-listing/corporate-filings-announcements",
+  "official_api": "https://www.nseindia.com/api/corporate-announcements",
+  "vendor_source": "https://www.truedata.in/products/marketdataapi"
+}

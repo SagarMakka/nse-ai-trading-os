@@ -1,0 +1,92 @@
+{
+  "schema_version": "cp5-g3-nifty-futures-mapping-v1",
+  "scope": {
+    "development_start": "2021-10-11",
+    "development_max_date": "2026-07-09",
+    "sealed_start": "2026-07-10",
+    "sealed_end": "2026-10-08",
+    "post_cutoff_data_used": false,
+    "sealed_final_state": "SEALED_LOCKED",
+    "sealed_unseal_count": 0,
+    "sealed_economic_content_accessed": false
+  },
+  "windows_portability": {
+    "full_suite_available": false,
+    "blocker": "tests/conftest.py imports nse_v2.status; nse_v2.status imports fcntl",
+    "safe_narrow_fix_applied": false,
+    "reason": "The runtime also uses POSIX flock, AF_UNIX, SO_PEERCRED, and a CLI fcntl path; replacing only the import would weaken or change ownership semantics."
+  },
+  "official_sources": [
+    {
+      "url": "https://archives.nseindia.com/content/press/Data_Details_F_n_O.pdf",
+      "role": "NSE historical master directory specification",
+      "documented_fields": ["symbol", "instrument", "expiry", "token", "issue_start_date", "issue_maturity_date"],
+      "operational_status": "SPECIFICATION_AVAILABLE_TARGET_RANGE_ARCHIVE_NOT_RETRIEVED"
+    },
+    {
+      "url": "https://www.nseindia.com/all-reports-derivatives",
+      "role": "NSE historical contract-wise daily archive",
+      "documented_fields": ["symbol", "date", "expiry", "instrument", "open_interest"],
+      "operational_status": "DAILY_CONTRACT_ARCHIVE_DOCUMENTED_TOKEN_NOT_ESTABLISHED"
+    },
+    {
+      "url": "https://www.nseindia.com/static/products-services/equity-derivatives-contract-specifications",
+      "role": "NSE lifecycle and instrument semantics",
+      "operational_status": "DOCUMENTATION_AVAILABLE"
+    },
+    {
+      "url": "https://dhanhq.co/docs/v2/historical-data/",
+      "role": "Dhan intraday historical endpoint",
+      "operational_status": "DOCUMENTED_ACTIVE_INSTRUMENT_SECURITY_ID_REQUEST"
+    },
+    {
+      "url": "https://dhanhq.co/docs/v2/instruments/",
+      "role": "Dhan current instrument master",
+      "operational_status": "SECONDARY_CURRENT_ONLY_NOT_HISTORICAL_TRUTH"
+    }
+  ],
+  "authoritative_historical_contract_master_available": "NO",
+  "current_token_security_id_parity": "NO",
+  "representative_mapping_sample": [
+    {"trade_period": "2021-10", "nse_token": null, "symbol": "NIFTY", "instrument": "FUTIDX", "expiry_date": null, "source": "NSE_MASTER_SPEC_ONLY", "source_hash": null},
+    {"trade_period": "2022-06", "nse_token": null, "symbol": "NIFTY", "instrument": "FUTIDX", "expiry_date": null, "source": "NSE_MASTER_SPEC_ONLY", "source_hash": null},
+    {"trade_period": "2023-06", "nse_token": null, "symbol": "NIFTY", "instrument": "FUTIDX", "expiry_date": null, "source": "NSE_MASTER_SPEC_ONLY", "source_hash": null},
+    {"trade_period": "2024-06", "nse_token": null, "symbol": "NIFTY", "instrument": "FUTIDX", "expiry_date": null, "source": "NSE_MASTER_SPEC_ONLY", "source_hash": null},
+    {"trade_period": "2025-06", "nse_token": null, "symbol": "NIFTY", "instrument": "FUTIDX", "expiry_date": null, "source": "NSE_MASTER_SPEC_ONLY", "source_hash": null},
+    {"trade_period": "2026-06", "nse_token": null, "symbol": "NIFTY", "instrument": "FUTIDX", "expiry_date": null, "source": "NSE_MASTER_SPEC_ONLY", "source_hash": null}
+  ],
+  "chain_completeness": {
+    "expected_monthly_contracts": 58,
+    "mapped_contracts": 0,
+    "missing_contracts": 58,
+    "ambiguous_contracts": 0,
+    "selection_rule": "earliest two active contracts by expiry_date on trade_date",
+    "expiry_day_included": true,
+    "post_expiry_transition": "next trading date selects the next unexpired contract",
+    "oi_or_liquidity_roll_selection": false
+  },
+  "dhan_expired_token_probe": {
+    "does_dhan_intraday_accept_expired_futures_token": "NO",
+    "probe_status": "NOT_DEMONSTRATED_NO_AUTHORITATIVE_EXPIRED_TOKEN",
+    "minute_oi_sample": "CURRENT_OR_UNMAPPED_ONLY_NOT_RESEARCH_GRADE",
+    "economic_values_printed": false
+  },
+  "intraday_expirycode": {
+    "classification": "INCONCLUSIVE",
+    "reason": "Dhan documents expiryCode for daily historical requests, not clearly for intraday; no undocumented dependency was adopted."
+  },
+  "structural_feasibility": {
+    "futures_oi_available": "YES",
+    "futures_oi_point_in_time_confidence": "MEDIUM",
+    "futures_basis_point_in_time_feasible": "NO",
+    "futures_historical_live_parity": "PARTIAL",
+    "g3_a_futures_component_status": "NOT_RESEARCH_GRADE",
+    "primary_structural_failure": "COMPLETE_POINT_IN_TIME_NSE_TOKEN_TO_DHAN_SECURITY_ID_MAP_NOT_RECONSTRUCTED",
+    "recommended_fallback_information_set": "G3-FALLBACK-1",
+    "fallback_information_sets": {
+      "G3-FALLBACK-1": ["NIFTY_INDEX_STATE", "INDIA_VIX"],
+      "G3-FALLBACK-2": ["NIFTY_INDEX_STATE", "INDIA_VIX", "DHAN_ROLLING_EXPIRED_NIFTY_OPTIONS"]
+    }
+  },
+  "audit_hash": "fb11e1ebd865437d44174bd984e8fa29d313e934e514b9ec80fba66e889612ad"
+}
